@@ -181,4 +181,39 @@
     runBtns.forEach((b) => b.addEventListener('click', () => run(b.dataset.run)));
     obstBtn.addEventListener('click', () => obstacle && obstacle());
   }
+
+  /* ---------- web list: screenshot that follows the cursor ---------- */
+  const peek = $('.peek');
+  if (peek && matchMedia('(hover: hover) and (min-width: 821px)').matches) {
+    const img = $('.peek__img img', peek);
+    const host = $('.peek__bar span', peek);
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
+    const W = 340, H = 240;
+    const tick = () => {
+      const dx = tx - x;
+      x += dx * (reduce ? 1 : 0.18); y += (ty - y) * (reduce ? 1 : 0.18);
+      const r = reduce ? 0 : Math.max(-6, Math.min(6, dx * 0.08));
+      peek.style.setProperty('--x', x + 'px');
+      peek.style.setProperty('--y', y + 'px');
+      peek.style.setProperty('--r', r + 'deg');
+      raf = (on || Math.abs(dx) > 0.5) ? requestAnimationFrame(tick) : 0;
+    };
+    const aim = (e) => {
+      // Right of the cursor on the left half, left of it on the right half,
+      // so the preview never covers the links the cursor is heading to.
+      tx = e.clientX < innerWidth * 0.55 ? e.clientX + 32 : e.clientX - W - 32;
+      ty = Math.max(16, Math.min(e.clientY - H / 2, innerHeight - H - 16));
+    };
+    $$('.wrow').forEach((row) => {
+      row.addEventListener('mouseenter', (e) => {
+        img.src = row.dataset.img; host.textContent = row.dataset.host;
+        aim(e);
+        if (!on) { x = tx; y = ty; }
+        on = true; peek.classList.add('is-on');
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      row.addEventListener('mousemove', aim);
+      row.addEventListener('mouseleave', () => { on = false; peek.classList.remove('is-on'); });
+    });
+  }
 })();
