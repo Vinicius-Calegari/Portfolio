@@ -283,14 +283,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 .js .reveal-clip.in{clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--ease-out)}
 
 /* ============ responsive ============ */
-.wa{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:14px 22px 14px 18px;border-radius:999px;background:#1f9d55;color:#fff;text-decoration:none;transition:background .3s,transform .4s var(--ease-out)}
-.wa:hover{background:#178246;transform:translateY(-2px)}
-.wa span{display:flex;flex-direction:column;line-height:1.2}
-.wa b{font:700 17px/1.2 var(--f-body)}
-.wa em{font-style:normal;font-size:12px;opacity:.85;letter-spacing:.03em}
-.wa .wa__arrow{font-size:18px;transition:transform .4s var(--ease-out)}
-.wa:hover .wa__arrow{transform:translate(3px,-3px)}
-.contact__links{margin-top:22px}
 /* Desktop: two columns that fill one screen at 100% zoom.
    Left: name and text. Right: the photo, as tall as the hero. */
 @media (min-width:821px){
