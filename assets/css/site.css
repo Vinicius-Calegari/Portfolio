@@ -291,20 +291,24 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 .wa .wa__arrow{font-size:18px;transition:transform .4s var(--ease-out)}
 .wa:hover .wa__arrow{transform:translate(3px,-3px)}
 .contact__links{margin-top:22px}
-/* Desktop: the whole hero fits one screen at 100% zoom, whatever the height */
+/* Desktop: two columns that fill one screen at 100% zoom.
+   Left: name and text. Right: the photo, as tall as the hero. */
 @media (min-width:821px){
-  .hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;padding-top:clamp(14px,2.6svh,40px);padding-bottom:clamp(18px,3.5svh,48px)}
-  .hero__name{margin-top:clamp(8px,1.6svh,24px);font-size:clamp(56px,min(11.5vw,14.5svh),190px)}
-  .hero__grid{flex:1;margin-top:clamp(12px,2.4svh,40px);align-items:end}
-  .lead{font-size:clamp(18px,min(2.2vw,3.3svh),30px)}
+  .hero{min-height:calc(100svh - 64px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:clamp(40px,5vw,96px);padding-top:clamp(14px,2.6svh,40px);padding-bottom:clamp(18px,3.5svh,48px)}
+  .hero__meta{grid-column:1/-1}
+  .hero__grid{display:contents}
+  .hero__name{grid-column:1;grid-row:2;margin-top:clamp(14px,2.6svh,36px);font-size:clamp(56px,min(9.5vw,15svh),200px)}
+  .hero__name .line:nth-child(2){text-align:left}
+  .hero__copy{grid-column:1;grid-row:3;align-self:end;padding-top:clamp(16px,3svh,40px)}
+  .lead{font-size:clamp(18px,min(2vw,3.2svh),30px)}
   .sub{margin-top:clamp(10px,1.8svh,18px)}
   .cta{margin-top:clamp(14px,2.8svh,30px)}
-  .portrait{width:auto;height:clamp(240px,47svh,540px);aspect-ratio:4/5}
+  .portrait{grid-column:2;grid-row:2/4;align-self:end;justify-self:end;margin-top:clamp(14px,2.6svh,36px);width:auto;height:clamp(300px,calc(100svh - 64px - 150px),760px);aspect-ratio:4/5}
   .portrait img{width:100%;height:100%}
-  /* tags sit left of the photo, so they never cover the face */
-  .tag--a{left:auto;right:calc(100% + 24px);top:16%}
-  .tag--b{right:calc(100% + 24px);bottom:3%}
-  .tag--a::before,.tag--b::before{left:auto;right:-25px}
+  /* tags overlap the left edge of the photo, low on the suit, away from the face */
+  .tag--a{left:-56px;top:auto;bottom:30%}
+  .tag--b{left:-56px;right:auto;bottom:12%}
+  .tag::before{display:none}
 }
 @media (max-width:1020px){
   .case,.case--flip{grid-template-columns:1fr}
