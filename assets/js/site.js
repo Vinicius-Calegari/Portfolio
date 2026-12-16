@@ -4,6 +4,32 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sleep = (ms) => new Promise((r) => setTimeout(r, reduce ? Math.min(ms, 60) : ms));
 
+  /* ---------- theme ---------- */
+  const root = document.documentElement;
+  const meta = $('meta[name="theme-color"]');
+  const paint = () => { if (meta) meta.content = root.dataset.theme === 'dark' ? '#121210' : '#efece5'; };
+  paint();
+  const themeBtn = $('.theme');
+  if (themeBtn) {
+    const label = () => themeBtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro');
+    label();
+    themeBtn.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      paint(); label();
+    });
+  }
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', (e) => {
+    let saved = null; try { saved = localStorage.getItem('theme'); } catch (_) {}
+    if (!saved) { root.dataset.theme = e.matches ? 'dark' : 'light'; paint(); }
+  });
+
+  /* ---------- pause looping animations while off-screen ---------- */
+  const idle = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('is-idle', !e.isIntersecting));
+  }, { rootMargin: '120px 0px' });
+  $$('.ticker, .rig, .fsm').forEach((el) => { el.classList.add('is-idle'); idle.observe(el); });
+
   /* ---------- hero letters ---------- */
   let i = 0;
   $$('.split').forEach((el) => {
