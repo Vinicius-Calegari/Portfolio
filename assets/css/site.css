@@ -352,3 +352,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
   .js .reveal,.js .reveal-clip,.js .split .ch,.js .portrait img,.js .portrait .tag{opacity:1;transform:none;clip-path:none}
   .ticker__track{animation:none}
 }
+
+/* Netlify injects a "Powered by Netlify" badge on free projects; keep it hidden */
+#nl-badge-frame{display:none!important}
