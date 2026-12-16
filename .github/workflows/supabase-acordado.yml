@@ -1,0 +1,38 @@
+# Keeps the Salgados Rosilene database (Supabase, free plan) from being paused.
+# Supabase pauses a free project after about 7 days without API requests, and
+# then the site cannot load the menu or take orders. One read a day is enough.
+#
+# No secret is stored here: the site's public address and publishable key are
+# read from the published site itself, the same values every visitor receives.
+name: Manter o banco do Salgados acordado
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # every day, 08:17 in Brasília
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar a configuração pública do cardápio
+        run: |
+          site=https://portfolio-j8k2.onrender.com
+          bundle=$(curl -fsS -m 90 "$site/" | grep -o '/assets/index-[^"]*\.js' | head -1)
+          js=$(curl -fsS -m 60 "$site$bundle")
+          url=$(echo "$js" | grep -o 'https://[a-z0-9]*\.supabase\.co' | head -1)
+          key=$(echo "$js" | grep -o 'sb_publishable_[A-Za-z0-9_-]\{20,\}' | head -1)
+          if [ -z "$url" ] || [ -z "$key" ]; then
+            echo "::error::Não achei o endereço ou a chave pública do Supabase no site publicado."
+            exit 1
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 -X POST "$url/rest/v1/rpc/configuracao_publica" \
+            -H "apikey: $key" -H "Authorization: Bearer $key" -H "Content-Type: application/json" -d '{}' || echo 000)
+          echo "Supabase respondeu HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::O banco não respondeu (HTTP $code). Se for 000, o projeto pode estar pausado: reative em supabase.com."
+            exit 1
+          fi
