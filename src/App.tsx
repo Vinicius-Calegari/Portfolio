@@ -10,7 +10,6 @@ import type { ReactNode } from "react";
 import { Link, Route, Routes, NavLink } from "react-router-dom";
 import {
   ArrowUpRight,
-  CalendarDays,
   ChefHat,
   MapPin,
   MessageCircle,
@@ -20,6 +19,8 @@ import { catalog, configured } from "./api";
 import { defaultConfig, maskPhone, money } from "./domain";
 import type { Config, Produto } from "./domain";
 import OrderForm from "./OrderForm";
+import Tray, { flavorColor } from "./Tray";
+import { ThemeToggle, Wordmark } from "./Brand";
 const Admin = lazy(() => import("./Admin"));
 export interface CatalogContext {
   produtos: Produto[];
@@ -76,14 +77,12 @@ export function ProductPhoto({ product }: { product: Produto }) {
 function Header() {
   return (
     <header className="site-header">
-      <Link className="wordmark" to="/" aria-label="Salgados Rosilene, início">
-        <span className="brand-r">R</span>
-        <span>
-          Salgados <strong>Rosilene</strong>
-        </span>
+      <Link className="home-link" to="/" aria-label="Salgados Rosilene, início">
+        <Wordmark />
       </Link>
       <nav>
         <a href="/#cardapio">Cardápio</a>
+        <ThemeToggle />
         <Link to="/encomendar" className="button small">
           <ShoppingBag size={17} /> Fazer encomenda
         </Link>
@@ -91,118 +90,129 @@ function Header() {
     </header>
   );
 }
+/* The hero tray: a full cento split in four tones. No flavor names, since
+   the real menu comes from the panel. */
+const HERO_TRAY = [
+  { key: "a", color: flavorColor(0), quantity: 34 },
+  { key: "b", color: flavorColor(1), quantity: 26 },
+  { key: "c", color: flavorColor(2), quantity: 22 },
+  { key: "d", color: flavorColor(3), quantity: 18 },
+];
 function Home() {
   const { config: c, produtos, loading, error, refresh } = useCatalog();
+  const whatsapp = `https://wa.me/${c.whatsapp}`;
   return (
     <>
       <section className="hero container">
         <div className="hero-copy">
-          <span className="eyebrow">SALGADOS E MASSAS · FERROS, MG</span>
-          <h1>
-            Tem encontro.
-            <br />
-            Tem conversa.
-            <br />
-            <em>Tem Rosilene.</em>
-          </h1>
+          <h1>Tem encontro. Tem conversa. Tem Rosilene.</h1>
           <p>
-            Escolha seus sabores, monte seu cento e deixe os salgados com a
-            gente.
+            Monte seu cento misturando os sabores que quiser. A Rosilene
+            prepara, e você retira ou recebe em casa, em Ferros.
           </p>
           <div className="actions">
             <Link className="button" to="/encomendar">
-              <ShoppingBag size={19} /> Fazer encomenda
+              <ShoppingBag size={19} /> Montar minha encomenda
             </Link>
             <a
-              className="text-button"
-              href={`https://wa.me/${c.whatsapp}`}
+              className="button secondary"
+              href={whatsapp}
               target="_blank"
               rel="noreferrer"
             >
-              <MessageCircle size={19} /> Fale com a Rosilene
+              <MessageCircle size={19} /> Falar no WhatsApp
             </a>
           </div>
-          <div className="hero-note">
-            <CalendarDays size={18} />
-            <span>Escolha a melhor data e horário para sua encomenda</span>
-          </div>
         </div>
-        <div className="hero-image">
-          <img src="/logo.jpg" alt="Salgados e Massas Rosilene" />
-          <span className="image-caption">
-            Uma mesa cheia de bons momentos.
-          </span>
-        </div>
+        <figure className="hero-tray">
+          <Tray
+            total={100}
+            slices={HERO_TRAY}
+            animate
+            label="Ilustração de uma bandeja com cem salgados"
+          />
+          <figcaption>
+            Um cento são 100 salgados. Meio cento, 50.
+          </figcaption>
+        </figure>
       </section>
-      <section className="service-strip">
-        <div className="container">
-          <span>
-            <ChefHat />
-            Monte do seu jeito
-          </span>
-          <span>
-            <CalendarDays />
-            Escolha a data
-          </span>
-          <span>
-            <MessageCircle />
-            Confirmação pelo WhatsApp
-          </span>
-        </div>
+      <section className="how container" aria-labelledby="como">
+        <h2 id="como">Como encomendar</h2>
+        <ol>
+          <li>
+            <h3>Escolha o tamanho</h3>
+            <p>Meio cento, um cento ou a quantidade que a sua festa pedir.</p>
+          </li>
+          <li>
+            <h3>Divida entre os sabores</h3>
+            <p>A bandeja vai enchendo e mostra quantos salgados faltam.</p>
+          </li>
+          <li>
+            <h3>Marque o dia e confirme</h3>
+            <p>Escolha data e horário. A Rosilene confirma pelo WhatsApp.</p>
+          </li>
+        </ol>
       </section>
       <section id="cardapio" className="container catalog-section">
         <div className="section-heading">
-          <div>
-            <span className="eyebrow">ESCOLHA OS SEUS FAVORITOS</span>
-            <h2>Nosso cardápio</h2>
-          </div>
-          <p>
-            Sabores diferentes no mesmo cento.
-            <br />O valor acompanha sua escolha.
-          </p>
+          <h2>Cardápio</h2>
+          <p>Preços por cento. Dá para misturar sabores no mesmo cento.</p>
         </div>
         {loading ? (
           <Spinner />
         ) : error ? (
-          <>
+          <div className="load-error">
             <ErrorBox text={error} />
-            <button onClick={() => void refresh()}>Tentar novamente</button>
-          </>
-        ) : produtos.length ? (
-          <div className="catalog-grid">
-            {produtos.map((p) => (
-              <article className="product-card" key={p.id}>
-                <div className="product-image">
-                  <ProductPhoto product={p} />
-                </div>
-                <div className="product-copy">
-                  <span className="category">{p.categoria || "Salgados"}</span>
-                  <h3>{p.nome}</h3>
-                  <p>
-                    {p.descricao ||
-                      "Escolha este sabor para completar sua encomenda."}
-                  </p>
-                  <div className="price-line">
-                    <strong>
-                      {money(p.preco_cento)} <small>/ cento</small>
-                    </strong>
-                    <Link to="/encomendar" aria-label={`Encomendar ${p.nome}`}>
-                      <ShoppingBag size={21} />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
+            <div className="actions">
+              <button className="button secondary" onClick={() => void refresh()}>
+                Tentar novamente
+              </button>
+              <a className="button" href={whatsapp} target="_blank" rel="noreferrer">
+                <MessageCircle size={18} /> Encomendar pelo WhatsApp
+              </a>
+            </div>
           </div>
+        ) : produtos.length ? (
+          <ul className="menu-list">
+            {produtos.map((p, i) => (
+              <li className="menu-item" key={p.id}>
+                {p.foto ? (
+                  <div className="menu-photo">
+                    <ProductPhoto product={p} />
+                  </div>
+                ) : (
+                  <span
+                    className="menu-swatch"
+                    style={{ background: flavorColor(i) }}
+                    aria-hidden="true"
+                  />
+                )}
+                <div className="menu-copy">
+                  <h3>{p.nome}</h3>
+                  {p.descricao && <p>{p.descricao}</p>}
+                </div>
+                <strong className="menu-price">
+                  {money(p.preco_cento)} <small>o cento</small>
+                </strong>
+                <Link
+                  className="menu-add"
+                  to="/encomendar"
+                  aria-label={`Encomendar ${p.nome}`}
+                >
+                  <ShoppingBag size={19} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         ) : (
-          <Empty title="Estamos preparando o cardápio on-line.">
+          <Empty title="O cardápio on-line está sendo preparado.">
             <p>
-              Enquanto isso, fale com a Rosilene para consultar sabores e fazer
-              sua encomenda.
+              Enquanto isso, fale com a Rosilene para consultar os sabores e
+              fazer sua encomenda.
             </p>
             <a
               className="button secondary"
-              href={`https://wa.me/${c.whatsapp}`}
+              href={whatsapp}
               target="_blank"
               rel="noreferrer"
             >
@@ -213,16 +223,15 @@ function Home() {
       </section>
       <section className="visit-band container">
         <div>
-          <span className="eyebrow">COMBINE COM A GENTE</span>
-          <h2>Para retirar ou receber.</h2>
+          <h2>Retire ou receba em casa</h2>
           <p>
             <MapPin size={18} />
             {c.endereco_saida}
           </p>
         </div>
         <a
-          className="button secondary"
-          href={`https://wa.me/${c.whatsapp}`}
+          className="button"
+          href={whatsapp}
           target="_blank"
           rel="noreferrer"
         >
@@ -237,7 +246,6 @@ function Privacy() {
   const { config } = useCatalog();
   return (
     <article className="container prose">
-      <span className="eyebrow">SEUS DADOS</span>
       <h1>Aviso de privacidade</h1>
       <p>{config.aviso_privacidade}</p>
       <h2>O que guardamos</h2>
@@ -285,10 +293,11 @@ export default function App() {
       setState((s) => ({
         ...s,
         loading: false,
+        // A network failure reads "Failed to fetch": say what to do instead.
         error:
-          e instanceof Error
+          e instanceof Error && !/fetch|network|load failed/i.test(e.message)
             ? e.message
-            : "Não foi possível carregar o cardápio.",
+            : "Não conseguimos carregar o cardápio agora. Tente de novo em instantes ou faça sua encomenda pelo WhatsApp.",
       }));
     }
   };
@@ -327,12 +336,7 @@ export default function App() {
                 </Routes>
               </main>
               <footer className="site-footer container">
-                <div className="wordmark">
-                  <span className="brand-r">R</span>
-                  <span>
-                    Salgados <strong>Rosilene</strong>
-                  </span>
-                </div>
+                <Wordmark />
                 <span>Ferros, Minas Gerais</span>
                 <div>
                   <Link to="/privacidade">Privacidade</Link>

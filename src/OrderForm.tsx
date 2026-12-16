@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type React from "react";
 import { Link } from "react-router-dom";
 import {
   Check,
@@ -34,6 +35,7 @@ import { copyText, safeUuid } from "./browser";
 import { couponDiscount } from "./coupons";
 import type { AppliedCoupon } from "./coupons";
 import TimePicker from "./TimePicker";
+import Tray, { flavorColor } from "./Tray";
 import { isDeliveryTime, isTimeAvailable } from "./schedule";
 export function Pix({ pedido, config }: { pedido: Pedido; config: Config }) {
   const [qr, setQr] = useState<{
@@ -193,7 +195,7 @@ export function GroupBuilder({
       <div
         className="group-tabs"
         role="tablist"
-        aria-label="Grupos da encomenda"
+        aria-label="Pedidos da encomenda"
       >
         {groups.map((_, i) => (
           <button
@@ -206,7 +208,7 @@ export function GroupBuilder({
             }}
             key={i}
           >
-            Grupo {i + 1}
+            Pedido {i + 1}
           </button>
         ))}
         <button
@@ -242,7 +244,7 @@ export function GroupBuilder({
         {groups.length > 1 && (
           <button
             className="icon-button"
-            aria-label={`Remover grupo ${active + 1}`}
+            aria-label={`Remover pedido ${active + 1}`}
             onClick={() => {
               onChange(groups.filter((_, i) => i !== active));
               setActive(Math.max(0, active - 1));
@@ -306,7 +308,11 @@ export function GroupBuilder({
             ? count + p.multiplo
             : Math.ceil(p.quantidade_minima / p.multiplo) * p.multiplo;
           return (
-            <article className="flavor" key={p.id}>
+            <article
+              className={count ? "flavor is-chosen" : "flavor"}
+              key={p.id}
+              style={{ "--c": flavorColor(products.indexOf(p)) } as React.CSSProperties}
+            >
               <div className="flavor-photo">
                 <ProductPhoto product={p} />
               </div>
@@ -356,22 +362,30 @@ export function GroupBuilder({
           );
         })}
       </div>
-      <div className="group-progress" aria-live="polite">
-        <div>
+      <div className="group-progress">
+        <Tray
+          total={g.tamanho_total}
+          slices={g.itens.map((i) => ({
+            key: i.produto_id,
+            quantity: i.quantidade,
+            color: flavorColor(products.findIndex((p) => p.id === i.produto_id)),
+          }))}
+          label={`Bandeja com ${chosen} de ${g.tamanho_total} salgados escolhidos`}
+        />
+        <div className="group-progress__text" aria-live="polite">
           <strong>
             Escolhidos {chosen} de {g.tamanho_total}.
           </strong>
-          <span>
+          <span className={remaining === 0 ? "is-complete" : ""}>
             {remaining === 0 ? (
               <>
-                <Check size={17} /> Grupo completo!
+                <Check size={17} /> Pedido completo!
               </>
             ) : (
               `Faltam ${remaining}`
             )}
           </span>
         </div>
-        <progress max={g.tamanho_total} value={chosen} />
       </div>
     </>
   );
@@ -573,10 +587,9 @@ export default function OrderForm({
           (!address.rua.trim() ||
             !address.numero.trim() ||
             !address.bairro.trim() ||
-            !address.cidade.trim() ||
-            !form.ponto_referencia.trim())
+            !address.cidade.trim())
         )
-          throw new Error("Complete o endereço e o ponto de referência.");
+          throw new Error("Complete o endereço.");
         await quoteNow();
       }
       setStep((s) => s + 1);
@@ -609,6 +622,7 @@ export default function OrderForm({
         manual ? "manual" : "criar",
         {
           ...form,
+          ponto_referencia: form.ponto_referencia.trim(),
           whatsapp: phone(form.whatsapp),
           endereco: form.tipo === "entrega" ? address : null,
           troco_para: form.precisa_troco ? cents(form.troco_para) : null,
@@ -636,7 +650,7 @@ export default function OrderForm({
     return (
       <div className="container receipt">
         <CheckCircle2 className="success-icon" size={54} />
-        <span className="eyebrow">PEDIDO #{receipt.numero}</span>
+        <span className="receipt-number">Pedido nº {receipt.numero}</span>
         <h1>Recebemos seu pedido!</h1>
         <p>
           Vamos confirmar pelo WhatsApp{" "}
@@ -689,11 +703,8 @@ export default function OrderForm({
       className={manual ? "order-page manual-order" : "container order-page"}
     >
       <div className="page-heading">
-        <span className="eyebrow">
-          {manual ? "CADASTRO MANUAL" : "DO SEU JEITO, PARA SUA MESA"}
-        </span>
         <h1>{manual ? "Novo pedido" : "Monte sua encomenda"}</h1>
-        <p>Escolha os sabores e combine os detalhes com a gente.</p>
+        <p>{manual ? "Cadastre uma encomenda feita por telefone ou no balcão." : "Escolha o tamanho, divida entre os sabores e marque o dia."}</p>
       </div>
       <div className="steps" aria-label="Etapas">
         {["Salgados", "Data e entrega", "Revisar e enviar"].map((title, i) => (
@@ -824,7 +835,7 @@ export default function OrderForm({
                       </label>
                     ))}
                     <label>
-                      Ponto de referência
+                      Ponto de referência <small>(opcional)</small>
                       <input
                         value={form.ponto_referencia}
                         placeholder="Portão azul, ao lado da padaria…"
@@ -887,7 +898,8 @@ export default function OrderForm({
                 </span>
                 {form.tipo === "entrega" && (
                   <span>
-                    {addressText(address)} · {form.ponto_referencia}
+                    {addressText(address)}
+                    {form.ponto_referencia.trim() && ` · ${form.ponto_referencia}`}
                   </span>
                 )}
               </div>
@@ -1125,7 +1137,7 @@ export default function OrderForm({
           {groups.map((g, n) => (
             <div className="basket-group" key={n}>
               <strong>
-                Grupo {n + 1} · {g.tamanho_total} salgados
+                Pedido {n + 1} · {g.tamanho_total} salgados
               </strong>
               {g.itens.length ? (
                 g.itens.map((i) => (
