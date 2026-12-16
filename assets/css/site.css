@@ -294,14 +294,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
 /* Desktop: the whole hero fits one screen at 100% zoom, whatever the height */
 @media (min-width:821px){
   .hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;padding-top:clamp(14px,2.6svh,40px);padding-bottom:clamp(18px,3.5svh,48px)}
-  .hero__name{margin-top:clamp(8px,1.6svh,24px);font-size:clamp(64px,min(15.5vw,19svh),236px)}
+  .hero__name{margin-top:clamp(8px,1.6svh,24px);font-size:clamp(56px,min(11.5vw,14.5svh),190px)}
   .hero__grid{flex:1;margin-top:clamp(12px,2.4svh,40px);align-items:end}
   .lead{font-size:clamp(18px,min(2.2vw,3.3svh),30px)}
   .sub{margin-top:clamp(10px,1.8svh,18px)}
   .cta{margin-top:clamp(14px,2.8svh,30px)}
-  .portrait{width:auto;height:clamp(190px,34svh,430px);aspect-ratio:4/5}
+  .portrait{width:auto;height:clamp(240px,47svh,540px);aspect-ratio:4/5}
   .portrait img{width:100%;height:100%}
-  .tag--a{top:10%}
+  /* tags sit left of the photo, so they never cover the face */
+  .tag--a{left:auto;right:calc(100% + 24px);top:16%}
+  .tag--b{right:calc(100% + 24px);bottom:3%}
+  .tag--a::before,.tag--b::before{left:auto;right:-25px}
 }
 @media (max-width:1020px){
   .case,.case--flip{grid-template-columns:1fr}
