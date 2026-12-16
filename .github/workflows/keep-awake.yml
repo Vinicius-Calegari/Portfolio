@@ -1,0 +1,28 @@
+# Keeps the free Render demos awake during business hours, so a recruiter
+# opening them does not wait ~15 s for a cold start.
+# Mon–Fri, 09:00–17:50 in Brasília (UTC-3). That is about 200 hours a month
+# per service, which keeps the three demos under Render's free 750 hours.
+name: Manter demos acordadas
+
+on:
+  schedule:
+    - cron: "*/10 12-20 * * 1-5"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Acessar as demos
+        run: |
+          for url in \
+            https://capitalsync-7rpj.onrender.com \
+            https://atlas-corpo-humano-3d.onrender.com \
+            https://portfolio-j8k2.onrender.com
+          do
+            code=$(curl -s -o /dev/null -m 90 -w '%{http_code}' "$url" || true)
+            echo "$url -> $code"
+          done

@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/vinicius.webp" />
-  <link rel="stylesheet" href="assets/css/site.css?v=12" />
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="assets/css/site.css?v=14" />
+  <script>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -28,7 +28,7 @@
 
 <header class="top">
   <div class="top__inner">
-    <a class="mark" href="#inicio" aria-label="Vinícius Calegari, início">VC<span>/</span></a>
+    <a class="mark" href="#inicio">VC<span aria-hidden="true">/</span><span class="sr"> Vinícius Calegari, início</span></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#projetos">Projetos</a>
       <a href="#sobre">Sobre</a>
@@ -36,6 +36,10 @@
       <a href="#contato">Contato</a>
     </nav>
     <span class="status"><i></i>Aberto a estágio</span>
+    <button class="theme" type="button" aria-label="Alternar tema claro ou escuro">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
     <button class="menu" aria-expanded="false" aria-controls="nav"><span class="sr">Abrir menu</span><i></i><i></i></button>
   </div>
 </header>
@@ -102,7 +106,32 @@
           <div><dt>Conexão</dt><dd>Bluetooth Clássico e BLE</dd></div>
           <div><dt>Segurança</dt><dd>Parada de emergência com trava e parada automática se a conexão cair</dd></div>
         </dl>
-        <a class="link" href="https://github.com/Vinicius-Calegari/carrinho-rc" target="_blank" rel="noopener">Código e guia de montagem no GitHub <span aria-hidden="true">↗</span></a>
+        <details class="code">
+          <summary class="mono"><span>Trecho do firmware · failsafe</span><i aria-hidden="true"></i></summary>
+          <div class="code__body">
+            <div class="code__file mono"><span>carrinho_rc_esp32.ino</span><a href="https://github.com/Vinicius-Calegari/carrinho-rc/blob/main/firmware/carrinho_rc_esp32/carrinho_rc_esp32.ino" target="_blank" rel="noopener">arquivo completo ↗</a></div>
+            <pre><code>static const unsigned long FAILSAFE_MS = 350;   // sem comando de movimento -&gt; para
+
+void loop() {
+  // ...
+  if (acabouDeDesconectar) {
+    acabouDeDesconectar = false;
+    pararMotores();  // perdeu o app -&gt; para na hora
+    // ...
+  }
+
+  // Failsafe: sem M: recente, para
+  if (millis() - ultimoComandoMovimento &gt; FAILSAFE_MS) {
+    if (motorEsquerdo != 0 || motorDireito != 0) pararMotores();
+  }
+}</code></pre>
+          </div>
+        </details>
+        <div class="case__actions">
+          <a class="btn btn--ink btn--sm" href="https://vinicius-calegari.github.io/carrinho-rc/" target="_blank" rel="noopener">Testar o controle no navegador <span aria-hidden="true">↗</span></a>
+          <a class="link" href="https://github.com/Vinicius-Calegari/carrinho-rc" target="_blank" rel="noopener">Código e guia de montagem no GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="note mono">O controle usa Web Bluetooth: funciona no Chrome ou Edge e precisa do carrinho ligado por perto.</p>
       </div>
 
       <figure class="rig" data-volt="5">
@@ -167,6 +196,26 @@
           <div><dt>Atuador</dt><dd>Servo motor</dd></div>
           <div><dt>Limitação</dt><dd><code>delay()</code> e <code>pulseIn()</code> bloqueiam a leitura; a próxima versão usa <code>millis()</code></dd></div>
         </dl>
+        <details class="code">
+          <summary class="mono"><span>Trecho do firmware · estados reais</span><i aria-hidden="true"></i></summary>
+          <div class="code__body">
+            <div class="code__file mono"><span>SmartGate-Arduino.ino</span><a href="https://github.com/Vinicius-Calegari/SmartGate-Arduino/blob/main/SmartGate-Arduino.ino" target="_blank" rel="noopener">arquivo completo ↗</a></div>
+            <pre><code>enum class Estado { AGUARDANDO, PASSAGEM_A_B, PASSAGEM_B_A, FECHANDO };
+
+void loop() {
+  atualizarSensores();
+
+  if (estado == Estado::AGUARDANDO) {
+    if (distA &lt;= DISTANCIA_CANCELA) iniciarAbertura(Estado::PASSAGEM_A_B);
+    else if (distB &lt;= DISTANCIA_CANCELA) iniciarAbertura(Estado::PASSAGEM_B_A);
+  }
+
+  atualizarAlerta();
+  atualizarPassagem();
+  atualizarFechamento();
+}</code></pre>
+          </div>
+        </details>
         <a class="link" href="https://github.com/Vinicius-Calegari/SmartGate-Arduino" target="_blank" rel="noopener">Código no GitHub <span aria-hidden="true">↗</span></a>
       </div>
 
@@ -312,6 +361,6 @@
   </section>
 </main>
 
-<script src="assets/js/site.js?v=7" defer></script>
+<script src="assets/js/site.js?v=9" defer></script>
 </body>
 </html>
