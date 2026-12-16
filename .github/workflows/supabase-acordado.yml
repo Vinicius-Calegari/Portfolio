@@ -30,7 +30,7 @@ jobs:
             exit 1
           fi
           code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 -X POST "$url/rest/v1/rpc/configuracao_publica" \
-            -H "apikey: $key" -H "Authorization: Bearer $key" -H "Content-Type: application/json" -d '{}' || echo 000)
+            -H "apikey: $key" -H "Authorization: Bearer $key" -H "Content-Type: application/json" -d '{}' || true)
           echo "Supabase respondeu HTTP $code"
           if [ "$code" != "200" ]; then
             echo "::error::O banco não respondeu (HTTP $code). Se for 000, o projeto pode estar pausado: reative em supabase.com."
