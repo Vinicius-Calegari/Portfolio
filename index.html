@@ -3,61 +3,297 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vinícius Calegari — Front-end</title>
-  <meta name="description" content="Portfólio pessoal de Vinícius Calegari, desenvolvedor Front-end e estudante de Engenharia de Controle e Automação na UFLA." />
-  <meta name="theme-color" content="#0a0d11" />
-  <link rel="canonical" href="https://viniciuscalegari.netlify.app" />
-  <link rel="icon" href="favicon.png" />
-  <style>
-    :root{--bg:#0a0d11;--bg2:#0e1318;--line:#242c34;--text:#eef2f6;--muted:#9ca8b5;--soft:#778491;--accent:#7dd3fc;--max:1040px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#0a0d11 0%,#0b0f14 100%);color:var(--text);font:16px/1.75 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}.wrap{width:min(var(--max),92%);margin:auto}
-    header{position:sticky;top:0;z-index:20;background:#0a0d11e8;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.name{font-weight:700;letter-spacing:-.02em}.links{display:flex;gap:18px;flex-wrap:wrap}.links a{color:var(--muted);font-size:.92rem}
-    .hero{padding:96px 0 82px;display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center}.eyebrow{font-size:.9rem;color:var(--muted);margin-bottom:14px}.hero h1{font-size:clamp(3.4rem,8vw,6.7rem);line-height:.95;letter-spacing:-.065em;margin:0 0 22px}.hero p{max-width:700px;color:var(--muted);font-size:1.07rem}.hero img{width:100%;max-width:320px;justify-self:end;aspect-ratio:1/1;object-fit:cover;border-radius:22px;border:1px solid var(--line);filter:saturate(.92)}
-    section{padding:78px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:220px 1fr;gap:38px;margin-bottom:34px}.section-head h2{margin:0;font-size:1.1rem;color:var(--muted);font-weight:600}.section-head p{margin:0;color:var(--muted);max-width:720px}.about-copy{max-width:780px}.about-copy p{color:var(--muted)}
-    .timeline{display:grid;gap:0}.timeline-item{display:grid;grid-template-columns:190px 28px 1fr;gap:20px;position:relative;padding:0 0 34px}.timeline-item:last-child{padding-bottom:0}.time{color:var(--soft);font-size:.9rem;padding-top:3px}.rail{position:relative}.rail:before{content:"";position:absolute;left:12px;top:11px;bottom:-38px;width:1px;background:var(--line)}.timeline-item:last-child .rail:before{display:none}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);position:absolute;left:8px;top:8px;box-shadow:0 0 0 5px #7dd3fc10}.timeline-item h3{margin:0 0 4px;font-size:1.05rem}.timeline-item p{margin:0;color:var(--muted)}
-    .thought{max-width:860px;margin:auto}.flow{display:grid;gap:10px;justify-items:center}.step{opacity:0;transform:translateY(14px);min-width:220px;text-align:center;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:#dce5ec;transition:opacity .5s ease,transform .5s ease,border-color .25s ease}.step.visible{opacity:1;transform:none}.step:hover{border-color:#7dd3fc70}.arrow{opacity:0;color:var(--soft);transition:opacity .4s ease}.arrow.visible{opacity:1}.branch{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.branch .step{min-width:150px}.thought-note{margin:34px auto 0;max-width:760px;color:var(--muted);text-align:center}
-    .projects{display:grid;gap:0}.project{display:grid;grid-template-columns:72px 1fr;gap:24px;padding:34px 0;border-bottom:1px solid var(--line)}.project:last-child{border-bottom:0}.index{font-size:.86rem;color:var(--soft);padding-top:5px}.project h3{font-size:1.45rem;margin:0 0 6px}.meta{color:var(--soft);font-size:.86rem}.project p{color:var(--muted);max-width:780px;margin:13px 0}.project-links{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem}.project-links a{color:var(--accent)}
-    .skills{display:grid;grid-template-columns:1fr 1fr;gap:22px}.skills article{border-top:1px solid var(--line);padding-top:20px}.skills h3{margin:0 0 8px;font-size:1.03rem}.skills p{margin:0;color:var(--muted)}.now{display:grid;grid-template-columns:1fr 1fr;gap:16px}.now article{padding:22px 0;border-top:1px solid var(--line)}.now h3{margin:0 0 7px;font-size:1.05rem}.now p{margin:0;color:var(--muted)}.contact-list{display:flex;gap:22px;flex-wrap:wrap}.contact-list a{color:var(--accent)}footer{padding:36px 0;color:var(--soft);font-size:.88rem;border-top:1px solid var(--line)}
-    .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.reveal.on{opacity:1;transform:none}
-    @media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding:64px 0}.hero img{order:-1;justify-self:start;max-width:220px}.section-head{grid-template-columns:1fr;gap:8px}.timeline-item{grid-template-columns:1fr 24px 2.5fr}.project{grid-template-columns:42px 1fr}.now,.skills{grid-template-columns:1fr}.hero h1{font-size:clamp(3rem,15vw,4.8rem)}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.step,.arrow{opacity:1!important;transform:none!important;transition:none!important}}
-  </style>
+  <title>Vinícius Calegari — Controle e Automação · Front-end</title>
+  <meta name="description" content="Vinícius Calegari, estudante de Engenharia de Controle e Automação na UFLA. Projetos com ESP32, Arduino, React e React Native." />
+  <meta name="theme-color" content="#efece5" />
+  <link rel="canonical" href="https://viniciuscalegari.netlify.app/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Vinícius Calegari — Controle e Automação · Front-end" />
+  <meta property="og:description" content="Estudante de Engenharia de Controle e Automação na UFLA. ESP32, Arduino, React e React Native." />
+  <meta property="og:url" content="https://viniciuscalegari.netlify.app/" />
+  <meta property="og:image" content="https://viniciuscalegari.netlify.app/assets/img/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/img/vinicius.webp" />
+  <link rel="stylesheet" href="assets/css/site.css?v=4" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header><nav class="wrap"><a class="name" href="#inicio">Vinícius Calegari</a><div class="links"><a href="#sobre">Sobre</a><a href="#trajetoria">Trajetória</a><a href="#processo">Como penso</a><a href="#projetos">Projetos</a><a href="#agora">Agora</a><a href="#contato">Contato</a></div></nav></header>
-<main>
-  <section id="inicio" style="border-top:0"><div class="wrap hero"><div class="reveal"><div class="eyebrow">Front-end · React/TypeScript · Engenharia de Controle e Automação</div><h1>Vinícius Calegari</h1><p>Sou desenvolvedor Front-end, Técnico em Informática e estudante de Engenharia de Controle e Automação na UFLA. Meu foco é criar interfaces web bem organizadas, responsivas e fáceis de usar.</p><p>Também gosto de entender o que acontece por trás da interface. Por isso, em alguns projetos trabalhei com APIs, banco de dados e backend — não como meu foco principal, mas para enxergar melhor a aplicação como um todo.</p></div><img class="reveal" src="pessoa.jpg" alt="Vinícius Calegari" /></div></section>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 
-  <section id="sobre"><div class="wrap"><div class="section-head reveal"><h2>Sobre</h2><p>O que mais me chama atenção no desenvolvimento é transformar uma ideia em uma interface clara, agradável e funcional.</p></div><div class="about-copy reveal"><p>Comecei no curso Técnico em Informática, onde tive contato com HTML, CSS, JavaScript, PHP, banco de dados e redes. Com o tempo, fui me identificando cada vez mais com Front-end e passei a estudar React e TypeScript com mais atenção.</p><p>Gosto bastante da parte visual, mas não quero que a interface seja só bonita. Tento pensar em responsividade, estados da aplicação, consumo de APIs, acessibilidade, organização dos componentes e experiência de quem vai usar.</p><p>Backend, banco de dados e deploy aparecem nos meus projetos porque acho importante entender como o Front-end se conecta ao restante do sistema. Meu foco profissional, porém, é Front-end.</p></div></div></section>
+<header class="top">
+  <div class="top__inner">
+    <a class="mark" href="#inicio" aria-label="Vinícius Calegari, início">VC<span>/</span></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <span class="status"><i></i>Aberto a estágio</span>
+    <button class="menu" aria-expanded="false" aria-controls="nav"><span class="sr">Abrir menu</span><i></i><i></i></button>
+  </div>
+</header>
 
-  <section id="trajetoria"><div class="wrap"><div class="section-head reveal"><h2>Minha trajetória</h2><p>Fui entendendo melhor onde quero atuar conforme os projetos foram ficando mais complexos.</p></div><div class="timeline">
-    <div class="timeline-item reveal"><div class="time">Técnico em Informática</div><div class="rail"><span class="dot"></span></div><div><h3>Primeiro contato mais sério com desenvolvimento</h3><p>Lógica, HTML, CSS, JavaScript, PHP, banco de dados, redes e manutenção.</p></div></div>
-    <div class="timeline-item reveal"><div class="time">Projetos web</div><div class="rail"><span class="dot"></span></div><div><h3>Comecei a gostar mais de interface</h3><p>Foi criando páginas e sistemas para situações reais que passei a prestar mais atenção em organização visual, responsividade e experiência do usuário.</p></div></div>
-    <div class="timeline-item reveal"><div class="time">React + TypeScript</div><div class="rail"><span class="dot"></span></div><div><h3>Front-end virou meu foco</h3><p>Estado, componentes, tipagem, consumo de APIs e separação de responsabilidades me fizeram enxergar o Front-end de uma forma bem mais estruturada.</p></div></div>
-    <div class="timeline-item reveal"><div class="time">UFLA</div><div class="rail"><span class="dot"></span></div><div><h3>Engenharia de Controle e Automação</h3><p>A graduação amplia minha visão de tecnologia e mantém meu interesse por sensores, automação e sistemas físicos, mesmo com meu foco profissional em Front-end.</p></div></div>
-  </div></div></section>
+<main id="conteudo">
 
-  <section id="processo"><div class="wrap thought"><div class="section-head reveal"><h2>Como penso um projeto</h2><p>Mesmo trabalhando no Front-end, tento não começar pela tela. Primeiro quero entender o problema, quem vai usar e quais estados a interface precisa representar.</p></div><div class="flow" id="flow"><div class="step">Ideia</div><div class="arrow">↓</div><div class="step">Problema real</div><div class="arrow">↓</div><div class="step">Usuário e requisitos</div><div class="arrow">↓</div><div class="step">Estrutura da interface</div><div class="arrow">↓</div><div class="branch"><div class="step">Componentes</div><div class="step">Estados</div><div class="step">Integrações</div></div><div class="arrow">↓</div><div class="step">Implementar</div><div class="arrow">↓</div><div class="step">Testar em telas e cenários reais</div><div class="arrow">↓</div><div class="step">Melhorar</div></div><p class="thought-note reveal">Uma das coisas que mais gosto é quando um projeto deixa de ser só layout e começa a exigir decisões de experiência, estado, comportamento e integração.</p></div></section>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero__meta mono">
+      <span>Portfólio · 2026</span>
+      <span>UFLA · Lavras, MG</span>
+    </div>
 
-  <section id="projetos"><div class="wrap"><div class="section-head reveal"><h2>Projetos</h2><p>São projetos diferentes entre si, mas cada um me ajudou a melhorar alguma parte do desenvolvimento Front-end ou a entender melhor como a interface conversa com o restante do sistema.</p></div><div class="projects">
-    <article class="project reveal"><div class="index">01</div><div><h3>AtmosIQ</h3><div class="meta">React · TypeScript · Vite</div><p>É o projeto que melhor representa meu foco atual. Usei React e TypeScript para trabalhar consumo de API, estados, cache, tipagem e organização de componentes.</p><div class="project-links"><a href="https://github.com/Vinicius-Calegari/AtmosIQ" target="_blank" rel="noopener">GitHub ↗</a><a href="https://vinicius-calegari.github.io/AtmosIQ/" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>
-    <article class="project reveal"><div class="index">02</div><div><h3>Salgados Rosilene</h3><div class="meta">React · TypeScript · Supabase</div><p>Um sistema de encomendas para uma situação real. No Front-end, trabalhei catálogo, montagem de pedidos, formulários, estados, painel administrativo e compatibilidade entre navegadores.</p><div class="project-links"><a href="https://github.com/Vinicius-Calegari/Portfolio/tree/salgados-rosilene" target="_blank" rel="noopener">GitHub ↗</a><a href="https://portfolio-j8k2.onrender.com" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>
-    <article class="project reveal"><div class="index">03</div><div><h3>MS Barbearia</h3><div class="meta">HTML · CSS · JavaScript · Bootstrap · PHP · MySQL</div><p>Começou como uma página de agendamento e foi crescendo. Foi importante para aprender a construir uma interface para clientes e outra para administração, além de entender como o Front-end se conecta às regras e dados do sistema.</p><div class="project-links"><a href="https://github.com/Vinicius-Calegari/MS--Barberaria/tree/deploy/render-free-2026" target="_blank" rel="noopener">GitHub ↗</a><a href="https://ms-barbearia.onrender.com" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>
-    <article class="project reveal"><div class="index">04</div><div><h3>CapitalSync</h3><div class="meta">HTML · CSS · JavaScript · C#/.NET API</div><p>Projeto financeiro em que trabalhei a experiência de consulta de ativos e também aprendi mais sobre APIs, estados de erro, carregamento e integração com um backend externo.</p><div class="project-links"><a href="https://github.com/Vinicius-Calegari/CapitalSync/tree/deploy/render-free-2026" target="_blank" rel="noopener">GitHub ↗</a><a href="https://capitalsync-7rpj.onrender.com" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>
-    <article class="project reveal"><div class="index">05</div><div><h3>Atlas do Corpo Humano 3D</h3><div class="meta">JavaScript · 3D · WebGL · Vite</div><p>Atlas anatômico interativo com modelos tridimensionais, seleção de estruturas, estudo guiado e módulos de odontologia, genética e bioquímica. Trabalhei na experiência visual, navegação, interação e publicação web.</p><div class="project-links"><a href="https://github.com/Vinicius-Calegari/atlas-corpo-humano-3d" target="_blank" rel="noopener">GitHub ↗</a><a href="https://atlas-corpo-humano-3d.onrender.com" target="_blank" rel="noopener">Abrir ↗</a></div></div></article>
-    <article class="project reveal"><div class="index">06</div><div><h3>SmartGate Arduino</h3><div class="meta">Arduino · C++ · Sensores</div><p>É um projeto fora do meu foco de Front-end, mas representa minha graduação e meu interesse por automação. Ele usa sensores ultrassônicos, servo e lógica de estados para controlar uma cancela.</p><div class="project-links"><a href="https://github.com/Vinicius-Calegari/SmartGate-Arduino" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
-  </div></div></section>
+    <h1 class="hero__name" aria-label="Vinícius Calegari">
+      <span class="line"><span class="split">Vinícius</span></span>
+      <span class="line"><span class="split">Calegari</span></span>
+    </h1>
 
-  <section id="habilidades"><div class="wrap"><div class="section-head reveal"><h2>Tecnologias</h2><p>Prefiro separar o que é meu foco do que já usei para dar suporte aos projetos.</p></div><div class="skills reveal"><article><h3>Meu foco</h3><p>React · TypeScript · JavaScript · HTML · CSS · Bootstrap · consumo de APIs · responsividade · componentes · estado</p></article><article><h3>Também já trabalhei com</h3><p>PHP · C#/.NET · MySQL · PostgreSQL · Supabase · Git · GitHub Actions · Railway · Arduino/C++</p></article></div></div></section>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="lead">Estudo Engenharia de Controle e Automação na UFLA e sou Técnico em Informática. Escrevo firmware para <b>ESP32</b> e <b>Arduino</b> e interfaces em <b>React</b> e <b>React Native</b>.</p>
+        <p class="sub">Procuro estágio ou vaga júnior, remoto ou presencial em Lavras/MG.</p>
+        <div class="cta">
+          <a class="btn btn--ink" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="assets/Curriculo-Vinicius-Calegari.pdf" target="_blank" rel="noopener">Currículo em PDF <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
 
-  <section id="agora"><div class="wrap"><div class="section-head reveal"><h2>O que estou estudando agora</h2><p>Meu foco atual continua sendo evoluir no Front-end sem perder a visão do sistema como um todo.</p></div><div class="now reveal"><article><h3>Front-end</h3><p>React, TypeScript, arquitetura de componentes, acessibilidade, performance, testes de interface e integração com APIs.</p></article><article><h3>Engenharia</h3><p>Conteúdos da graduação em Controle e Automação, matemática, eletrônica e sistemas embarcados.</p></article></div></div></section>
+      <figure class="portrait">
+        <img src="assets/img/vinicius.webp" width="800" height="1200" alt="Vinícius Calegari de terno preto, em pé, olhando para o lado" />
+        <figcaption class="mono">
+          <span class="tag tag--a">Eng. Controle e Automação<br><em>UFLA · 2026–2030</em></span>
+          <span class="tag tag--b">Técnico em Informática<br><em>concluído em 2025</em></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <section id="contato"><div class="wrap"><div class="section-head reveal"><h2>Contato</h2><p>Se quiser conversar sobre Front-end, algum dos projetos ou oportunidades de estágio, pode me encontrar por aqui.</p></div><div class="contact-list reveal"><a href="mailto:viniciusandradecalegari@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/vinicius-calegari-dev" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Vinicius-Calegari" target="_blank" rel="noopener">GitHub ↗</a></div></div></section>
+  <!-- TICKER -->
+  <div class="ticker" aria-label="Tecnologias">
+    <div class="ticker__track mono">
+      <span>ESP32</span><span>Arduino</span><span>C++</span><span>Máquinas de estado</span><span>Sensores</span><span>Ponte H L298N</span><span>React</span><span>React Native</span><span>TypeScript</span><span>C# / .NET</span><span>Supabase</span><span>Git</span>
+      <span aria-hidden="true">ESP32</span><span aria-hidden="true">Arduino</span><span aria-hidden="true">C++</span><span aria-hidden="true">Máquinas de estado</span><span aria-hidden="true">Sensores</span><span aria-hidden="true">Ponte H L298N</span><span aria-hidden="true">React</span><span aria-hidden="true">React Native</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">C# / .NET</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">Git</span>
+    </div>
+  </div>
+
+  <!-- PROJETOS -->
+  <section class="sec" id="projetos">
+    <header class="sec__head">
+      <span class="num mono">01</span>
+      <h2 class="title reveal-clip">Projetos</h2>
+      <p class="sec__intro reveal">Dois projetos de hardware que dá para testar aqui mesmo, e os sistemas web que publiquei.</p>
+    </header>
+
+    <!-- CARRINHO -->
+    <article class="case reveal" id="carrinho">
+      <div class="case__text">
+        <p class="kicker mono">Hardware · dez/2026 · UFLA</p>
+        <h3>Carrinho RC com ESP32 e controle sem fio</h3>
+        <p>Firmware em C++ com Bluetooth Clássico e BLE ao mesmo tempo. O carrinho é comandado pelo navegador (Web Bluetooth) ou por um app Android que fiz em React Native, com tração diferencial e curva em movimento.</p>
+        <dl class="spec">
+          <div><dt>Placa</dt><dd>ESP32 DevKit</dd></div>
+          <div><dt>Potência</dt><dd>Ponte H L298N + 4 motores DC</dd></div>
+          <div><dt>Conexão</dt><dd>Bluetooth Clássico e BLE</dd></div>
+          <div><dt>Segurança</dt><dd>Parada de emergência com trava e parada automática se a conexão cair</dd></div>
+        </dl>
+        <a class="link" href="https://github.com/Vinicius-Calegari/carrinho-rc" target="_blank" rel="noopener">Código e guia de montagem no GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <figure class="rig" data-volt="5">
+        <div class="rig__bar mono">
+          <span>Fig. 1 · alimentação da ponte H</span>
+          <div class="switch" role="radiogroup" aria-label="Tensão na ponte H">
+            <button role="radio" aria-checked="true" data-v="5">5 V</button>
+            <button role="radio" aria-checked="false" data-v="12">12 V</button>
+          </div>
+        </div>
+        <svg class="rig__svg" viewBox="0 0 560 330" role="img" aria-labelledby="rigTitle">
+          <title id="rigTitle">Esquema: bateria alimenta a ponte H L298N, que recebe comandos do ESP32 e aciona quatro motores DC.</title>
+          <!-- wires -->
+          <path class="wire wire--pwr" d="M92 250 H180 V178" />
+          <path class="wire wire--sig" d="M150 92 H232" />
+          <path class="wire wire--out" d="M328 120 H400 V70 H452" />
+          <path class="wire wire--out" d="M328 150 H420 V130 H452" />
+          <path class="wire wire--out" d="M328 180 H420 V200 H452" />
+          <path class="wire wire--out" d="M328 210 H400 V260 H452" />
+          <!-- battery -->
+          <g class="part">
+            <rect x="26" y="226" width="66" height="48" rx="3" />
+            <rect x="92" y="242" width="7" height="16" />
+            <text x="59" y="246" class="lbl" text-anchor="middle">BAT</text>
+            <text x="59" y="262" class="val volt-label" text-anchor="middle">5 V</text>
+          </g>
+          <!-- esp32 -->
+          <g class="part">
+            <rect x="40" y="60" width="110" height="64" rx="3" />
+            <text x="95" y="88" class="lbl" text-anchor="middle">ESP32</text>
+            <text x="95" y="106" class="val" text-anchor="middle">BT + BLE</text>
+          </g>
+          <!-- L298N -->
+          <g class="part part--hb">
+            <rect x="232" y="70" width="96" height="190" rx="3" />
+            <text x="280" y="160" class="lbl" text-anchor="middle">L298N</text>
+            <text x="280" y="178" class="val" text-anchor="middle">ponte H</text>
+            <text x="186" y="196" class="pin">entrada</text>
+          </g>
+          <!-- motors -->
+          <g class="motor" transform="translate(478 70)"><circle r="24" /><path class="rotor" d="M0 -16 V16 M-16 0 H16" /><text x="36" y="5" class="pin">M1</text></g>
+          <g class="motor" transform="translate(478 130)"><circle r="24" /><path class="rotor" d="M0 -16 V16 M-16 0 H16" /><text x="36" y="5" class="pin">M2</text></g>
+          <g class="motor" transform="translate(478 200)"><circle r="24" /><path class="rotor" d="M0 -16 V16 M-16 0 H16" /><text x="36" y="5" class="pin">M3</text></g>
+          <g class="motor" transform="translate(478 260)"><circle r="24" /><path class="rotor" d="M0 -16 V16 M-16 0 H16" /><text x="36" y="5" class="pin">M4</text></g>
+        </svg>
+        <figcaption class="rig__cap">
+          <p class="rig__state mono" aria-live="polite">Motores sem força: a energia não basta para girar os quatro.</p>
+          <p>O carrinho foi montado em grupo. Os motores não giravam direito, mesmo com o código mandando os comandos. O problema não era o software: a alimentação da ponte H estava na entrada errada. Na entrada de 12 V, tudo funcionou.</p>
+        </figcaption>
+      </figure>
+    </article>
+
+    <!-- CANCELA -->
+    <article class="case case--flip reveal" id="cancela">
+      <div class="case__text">
+        <p class="kicker mono">Automação · out/2026</p>
+        <h3>Cancela automática bidirecional com Arduino</h3>
+        <p>Dois sensores ultrassônicos e uma máquina de estados identificam o sentido de passagem. O servo abre e fecha a cancela aos poucos, com alerta sonoro e sinalização de estado. Durante o fechamento os sensores continuam ativos, e a cancela reabre se aparecer um obstáculo.</p>
+        <dl class="spec">
+          <div><dt>Placa</dt><dd>Arduino</dd></div>
+          <div><dt>Entradas</dt><dd>2 sensores ultrassônicos (A e B)</dd></div>
+          <div><dt>Atuador</dt><dd>Servo motor</dd></div>
+          <div><dt>Limitação</dt><dd><code>delay()</code> e <code>pulseIn()</code> bloqueiam a leitura; a próxima versão usa <code>millis()</code></dd></div>
+        </dl>
+        <a class="link" href="https://github.com/Vinicius-Calegari/SmartGate-Arduino" target="_blank" rel="noopener">Código no GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <figure class="fsm" data-state="FECHADA">
+        <div class="rig__bar mono"><span>Fig. 2 · máquina de estados</span><span class="fsm__now" aria-live="polite">FECHADA</span></div>
+        <div class="fsm__body">
+          <svg class="gate" viewBox="0 66 300 86" aria-hidden="true">
+            <line class="road" x1="0" y1="128" x2="300" y2="128" />
+            <g class="sensor sensor--a"><rect x="6" y="114" width="14" height="10" /><text x="13" y="146">A</text></g>
+            <g class="sensor sensor--b"><rect x="280" y="114" width="14" height="10" /><text x="287" y="146">B</text></g>
+            <rect class="post" x="150" y="94" width="12" height="34" />
+            <g class="car"><rect x="0" y="106" width="44" height="18" rx="4" /><circle cx="10" cy="125" r="4" /><circle cx="34" cy="125" r="4" /></g>
+            <g class="arm"><rect x="46" y="97" width="112" height="10" rx="2" /><rect class="stripe" x="60" y="97" width="14" height="10" /><rect class="stripe" x="88" y="97" width="14" height="10" /><rect class="stripe" x="116" y="97" width="14" height="10" /></g>
+            <circle class="lamp" cx="156" cy="84" r="6" />
+          </svg>
+          <ol class="states mono">
+            <li data-s="FECHADA">Fechada</li>
+            <li data-s="DETECTADO">Sentido detectado</li>
+            <li data-s="ABRINDO">Abrindo</li>
+            <li data-s="ABERTA">Aberta</li>
+            <li data-s="FECHANDO">Fechando</li>
+          </ol>
+        </div>
+        <div class="fsm__controls">
+          <button class="btn btn--sm" data-run="ab">Carro de A para B</button>
+          <button class="btn btn--sm" data-run="ba">Carro de B para A</button>
+          <button class="btn btn--sm btn--warn" data-run="obst" disabled>Obstáculo</button>
+        </div>
+        <figcaption class="rig__cap"><p>Simulação da lógica do projeto. Aperte "Obstáculo" enquanto a cancela fecha para ver ela reabrir.</p></figcaption>
+      </figure>
+    </article>
+
+    <!-- WEB -->
+    <div class="web">
+      <h3 class="web__title mono reveal">Sistemas web</h3>
+      <div class="web__grid">
+        <article class="card reveal">
+          <a class="card__img" href="https://portfolio-j8k2.onrender.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/salgados.webp" width="1200" height="750" loading="lazy" alt="" /></a>
+          <p class="kicker mono">React · TypeScript · Supabase</p>
+          <h4>Salgados Rosilene</h4>
+          <p>Sistema de encomendas para um negócio real de Ferros: catálogo, montagem de pedidos, formulários e painel administrativo.</p>
+          <div class="card__links"><a href="https://portfolio-j8k2.onrender.com" target="_blank" rel="noopener">Abrir site ↗</a><a href="https://github.com/Vinicius-Calegari/Portfolio/tree/salgados-rosilene" target="_blank" rel="noopener">Código ↗</a></div>
+        </article>
+        <article class="card reveal">
+          <a class="card__img" href="https://vinicius-calegari.github.io/AtmosIQ/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/atmosiq.webp" width="1200" height="750" loading="lazy" alt="" /></a>
+          <p class="kicker mono">React · TypeScript · Vite</p>
+          <h4>AtmosIQ</h4>
+          <p>Previsão do tempo com dados em tempo real, risco de chuva e cache das consultas. Tratei carregamento, erro e falta de permissão de localização.</p>
+          <div class="card__links"><a href="https://vinicius-calegari.github.io/AtmosIQ/" target="_blank" rel="noopener">Abrir site ↗</a><a href="https://github.com/Vinicius-Calegari/AtmosIQ" target="_blank" rel="noopener">Código ↗</a></div>
+        </article>
+        <article class="card reveal">
+          <a class="card__img" href="https://capitalsync-7rpj.onrender.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/capitalsync.webp" width="1200" height="750" loading="lazy" alt="" /></a>
+          <p class="kicker mono">C# / .NET · JavaScript</p>
+          <h4>CapitalSync</h4>
+          <p>Painel de ações e criptomoedas com API em ASP.NET Core. Consulta de ativos, histórico de preços e tratamento de erros da API externa.</p>
+          <div class="card__links"><a href="https://capitalsync-7rpj.onrender.com" target="_blank" rel="noopener">Abrir site ↗</a><a href="https://github.com/Vinicius-Calegari/CapitalSync/tree/deploy/render-free-2026" target="_blank" rel="noopener">Código ↗</a></div>
+          <p class="note mono">Servidor gratuito: pode levar ~15 s para abrir.</p>
+        </article>
+        <article class="card reveal">
+          <a class="card__img" href="https://atlas-corpo-humano-3d.onrender.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/atlas.webp" width="1200" height="750" loading="lazy" alt="" /></a>
+          <p class="kicker mono">JavaScript · WebGL · Vite</p>
+          <h4>Atlas do Corpo Humano 3D</h4>
+          <p>Atlas anatômico interativo com modelos 3D, seleção de estruturas e estudo guiado. Trabalhei na navegação, na interação e na publicação.</p>
+          <div class="card__links"><a href="https://atlas-corpo-humano-3d.onrender.com" target="_blank" rel="noopener">Abrir site ↗</a><a href="https://github.com/Vinicius-Calegari/atlas-corpo-humano-3d" target="_blank" rel="noopener">Código ↗</a></div>
+        </article>
+      </div>
+      <p class="more reveal">Também no GitHub: <a href="https://github.com/Vinicius-Calegari/MS--Barberaria/tree/deploy/render-free-2026" target="_blank" rel="noopener">MS Barbearia</a>, sistema de agendamento em PHP e MySQL com área do cliente e painel administrativo.</p>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="sec sec--about" id="sobre">
+    <header class="sec__head">
+      <span class="num mono">02</span>
+      <h2 class="title reveal-clip">Sobre</h2>
+    </header>
+    <div class="about">
+      <div class="about__text reveal">
+        <p class="big">Gosto de ver o código sair da tela: ler um sensor, girar um motor, decidir o que fazer quando algo falha.</p>
+        <p>Comecei no Técnico em Informática, com lógica, HTML, CSS, JavaScript, PHP, banco de dados e redes. Lá aprendi a fazer sistemas web, incluindo um sistema de encomendas para um negócio real.</p>
+        <p>Na Engenharia de Controle e Automação levei isso para o hardware. Hoje uso C++ em microcontroladores e React no navegador e no celular. Em cada projeto, documento como funciona, como testei e o que ainda falta melhorar.</p>
+      </div>
+      <dl class="skills reveal">
+        <div><dt class="mono">Controle e automação</dt><dd>Máquinas de estado, sensores ultrassônicos, motores DC e servo, ponte H, lógica de segurança</dd></div>
+        <div><dt class="mono">Embarcados</dt><dd>ESP32, Arduino, C++, Bluetooth Clássico e BLE</dd></div>
+        <div><dt class="mono">Programação</dt><dd>C++, JavaScript, TypeScript, C# / .NET, PHP</dd></div>
+        <div><dt class="mono">Interfaces</dt><dd>React, React Native, HTML, CSS</dd></div>
+        <div><dt class="mono">Dados</dt><dd>MySQL, PostgreSQL, Supabase, APIs REST</dd></div>
+        <div><dt class="mono">Ferramentas</dt><dd>Git, GitHub, GitHub Actions</dd></div>
+        <div><dt class="mono">Idiomas</dt><dd>Português nativo · Inglês básico</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- TRAJETÓRIA -->
+  <section class="sec" id="trajetoria">
+    <header class="sec__head">
+      <span class="num mono">03</span>
+      <h2 class="title reveal-clip">Trajetória</h2>
+    </header>
+    <ol class="timeline">
+      <li class="reveal"><time class="mono">2025</time><div><h3>Técnico em Informática</h3><p>Escola Estadual Professor Alcides Fernandes de Assunção.</p></div></li>
+      <li class="reveal"><time class="mono">ago/2026</time><div><h3>Engenharia de Controle e Automação</h3><p>Universidade Federal de Lavras (UFLA). Previsão de conclusão em 2030.</p></div></li>
+      <li class="reveal"><time class="mono">out/2026</time><div><h3>Certificação Automação 360°</h3><p>UFLA.</p></div></li>
+      <li class="reveal"><time class="mono">out/2026</time><div><h3>Cancela automática com Arduino</h3><p>Primeiro projeto de automação: sensores, servo e máquina de estados.</p></div></li>
+      <li class="reveal"><time class="mono">dez/2026</time><div><h3>Carrinho RC com ESP32</h3><p>Firmware, Bluetooth, app em React Native e hardware de potência.</p></div></li>
+      <li class="reveal is-next"><time class="mono">agora</time><div><h3>Procurando estágio</h3><p>Controle de processos, automação ou desenvolvimento, remoto ou em Lavras/MG.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact" id="contato">
+    <div class="contact__inner">
+      <span class="num mono">04</span>
+      <h2 class="contact__title reveal-clip">Vamos conversar?</h2>
+      <p class="reveal">Respondo por e-mail ou pelo LinkedIn.</p>
+      <a class="contact__mail reveal" href="mailto:viniciusandradecalegari@gmail.com">viniciusandradecalegari@gmail.com</a>
+      <ul class="contact__links mono reveal">
+        <li><a href="https://www.linkedin.com/in/vinicius-calegari-dev" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/Vinicius-Calegari" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="assets/Curriculo-Vinicius-Calegari.pdf" target="_blank" rel="noopener">Currículo PDF ↗</a></li>
+      </ul>
+    </div>
+    <footer class="foot mono"><span>© 2026 Vinícius Calegari</span><span>Ferros · Lavras — MG</span></footer>
+  </section>
 </main>
-<footer><div class="wrap">Vinícius Calegari · 2026</div></footer>
-<script>
-  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('on');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-  const flow=document.querySelector('#flow');let started=false;const flowObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting&&!started){started=true;const items=[...flow.querySelectorAll('.step,.arrow')];items.forEach((item,i)=>setTimeout(()=>item.classList.add('visible'),i*110));flowObserver.disconnect()}})},{threshold:.2});if(flow)flowObserver.observe(flow);
-</script>
+
+<script src="assets/js/site.js?v=4" defer></script>
 </body>
 </html>
