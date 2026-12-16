@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="assets/img/vinicius.webp" />
-  <link rel="stylesheet" href="assets/css/site.css?v=4" />
+  <link rel="stylesheet" href="assets/css/site.css?v=5" />
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -201,39 +201,56 @@
 
     <!-- WEB -->
     <div class="web">
-      <h3 class="web__title mono reveal">Sistemas web</h3>
-      <div class="web__grid">
-        <article class="card reveal">
-          <a class="card__img" href="https://portfolio-j8k2.onrender.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/salgados.webp" width="1200" height="750" loading="lazy" alt="" /></a>
-          <p class="kicker mono">React · TypeScript · Supabase</p>
-          <h4>Salgados Rosilene</h4>
-          <p>Sistema de encomendas para um negócio real de Ferros: catálogo, montagem de pedidos, formulários e painel administrativo.</p>
-          <div class="card__links"><a href="https://portfolio-j8k2.onrender.com" target="_blank" rel="noopener">Abrir site ↗</a><a href="https://github.com/Vinicius-Calegari/Portfolio/tree/salgados-rosilene" target="_blank" rel="noopener">Código ↗</a></div>
-        </article>
-        <article class="card reveal">
-          <a class="card__img" href="https://vinicius-calegari.github.io/AtmosIQ/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/atmosiq.webp" width="1200" height="750" loading="lazy" alt="" /></a>
-          <p class="kicker mono">React · TypeScript · Vite</p>
-          <h4>AtmosIQ</h4>
-          <p>Previsão do tempo com dados em tempo real, risco de chuva e cache das consultas. Tratei carregamento, erro e falta de permissão de localização.</p>
-          <div class="card__links"><a href="https://vinicius-calegari.github.io/AtmosIQ/" target="_blank" rel="noopener">Abrir site ↗</a><a href="https://github.com/Vinicius-Calegari/AtmosIQ" target="_blank" rel="noopener">Código ↗</a></div>
-        </article>
-        <article class="card reveal">
-          <a class="card__img" href="https://capitalsync-7rpj.onrender.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/capitalsync.webp" width="1200" height="750" loading="lazy" alt="" /></a>
-          <p class="kicker mono">C# / .NET · JavaScript</p>
-          <h4>CapitalSync</h4>
-          <p>Painel de ações e criptomoedas com API em ASP.NET Core. Consulta de ativos, histórico de preços e tratamento de erros da API externa.</p>
-          <div class="card__links"><a href="https://capitalsync-7rpj.onrender.com" target="_blank" rel="noopener">Abrir site ↗</a><a href="https://github.com/Vinicius-Calegari/CapitalSync/tree/deploy/render-free-2026" target="_blank" rel="noopener">Código ↗</a></div>
-          <p class="note mono">Servidor gratuito: pode levar ~15 s para abrir.</p>
-        </article>
-        <article class="card reveal">
-          <a class="card__img" href="https://atlas-corpo-humano-3d.onrender.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/img/atlas.webp" width="1200" height="750" loading="lazy" alt="" /></a>
-          <p class="kicker mono">JavaScript · WebGL · Vite</p>
-          <h4>Atlas do Corpo Humano 3D</h4>
-          <p>Atlas anatômico interativo com modelos 3D, seleção de estruturas e estudo guiado. Trabalhei na navegação, na interação e na publicação.</p>
-          <div class="card__links"><a href="https://atlas-corpo-humano-3d.onrender.com" target="_blank" rel="noopener">Abrir site ↗</a><a href="https://github.com/Vinicius-Calegari/atlas-corpo-humano-3d" target="_blank" rel="noopener">Código ↗</a></div>
-        </article>
-      </div>
+      <header class="web__head">
+        <h3 class="web__title reveal">Sistemas web</h3>
+        <p class="web__sub reveal">Sites e painéis que publiquei, do front-end ao back-end.<span class="hint"> Passe o mouse para ver a tela.</span></p>
+        <span class="web__count mono reveal">04 projetos</span>
+      </header>
+      <ol class="wlist">
+        <li class="wrow reveal" style="--d:0ms" data-img="assets/img/salgados.webp" data-host="portfolio-j8k2.onrender.com">
+          <span class="wrow__n mono">W.01</span>
+          <div class="wrow__main">
+            <h4><a href="https://portfolio-j8k2.onrender.com" target="_blank" rel="noopener">Salgados Rosilene</a></h4>
+            <p>Sistema de encomendas para um negócio real de Ferros: catálogo, montagem de pedidos, formulários e painel administrativo.</p>
+          </div>
+          <ul class="wrow__stack mono"><li>React</li><li>TypeScript</li><li>Supabase</li></ul>
+          <div class="wrow__links mono"><a href="https://portfolio-j8k2.onrender.com" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/Portfolio/tree/salgados-rosilene" target="_blank" rel="noopener">Código ↗</a></div>
+          <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/salgados.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
+        </li>
+        <li class="wrow reveal" style="--d:70ms" data-img="assets/img/atmosiq.webp" data-host="vinicius-calegari.github.io/AtmosIQ">
+          <span class="wrow__n mono">W.02</span>
+          <div class="wrow__main">
+            <h4><a href="https://vinicius-calegari.github.io/AtmosIQ/" target="_blank" rel="noopener">AtmosIQ</a></h4>
+            <p>Previsão do tempo com dados em tempo real, risco de chuva e cache das consultas. Tratei carregamento, erro e falta de permissão de localização.</p>
+          </div>
+          <ul class="wrow__stack mono"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
+          <div class="wrow__links mono"><a href="https://vinicius-calegari.github.io/AtmosIQ/" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/AtmosIQ" target="_blank" rel="noopener">Código ↗</a></div>
+          <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/atmosiq.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
+        </li>
+        <li class="wrow reveal" style="--d:140ms" data-img="assets/img/capitalsync.webp" data-host="capitalsync-7rpj.onrender.com">
+          <span class="wrow__n mono">W.03</span>
+          <div class="wrow__main">
+            <h4><a href="https://capitalsync-7rpj.onrender.com" target="_blank" rel="noopener">CapitalSync</a></h4>
+            <p>Painel de ações e criptomoedas com API em ASP.NET Core. Consulta de ativos, histórico de preços e tratamento de erros da API externa.</p>
+            <p class="wrow__note mono">Servidor gratuito: pode levar ~15 s para abrir.</p>
+          </div>
+          <ul class="wrow__stack mono"><li>C# / .NET</li><li>JavaScript</li><li>ASP.NET Core</li></ul>
+          <div class="wrow__links mono"><a href="https://capitalsync-7rpj.onrender.com" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/CapitalSync/tree/deploy/render-free-2026" target="_blank" rel="noopener">Código ↗</a></div>
+          <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/capitalsync.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
+        </li>
+        <li class="wrow reveal" style="--d:210ms" data-img="assets/img/atlas.webp" data-host="atlas-corpo-humano-3d.onrender.com">
+          <span class="wrow__n mono">W.04</span>
+          <div class="wrow__main">
+            <h4><a href="https://atlas-corpo-humano-3d.onrender.com" target="_blank" rel="noopener">Atlas do Corpo Humano 3D</a></h4>
+            <p>Atlas anatômico interativo com modelos 3D, seleção de estruturas e estudo guiado. Trabalhei na navegação, na interação e na publicação.</p>
+          </div>
+          <ul class="wrow__stack mono"><li>JavaScript</li><li>WebGL</li><li>Vite</li></ul>
+          <div class="wrow__links mono"><a href="https://atlas-corpo-humano-3d.onrender.com" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/atlas-corpo-humano-3d" target="_blank" rel="noopener">Código ↗</a></div>
+          <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/atlas.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
+        </li>
+      </ol>
       <p class="more reveal">Também no GitHub: <a href="https://github.com/Vinicius-Calegari/MS--Barberaria/tree/deploy/render-free-2026" target="_blank" rel="noopener">MS Barbearia</a>, sistema de agendamento em PHP e MySQL com área do cliente e painel administrativo.</p>
+      <div class="peek" aria-hidden="true"><div class="peek__bar mono"><i></i><i></i><i></i><span></span></div><div class="peek__img"><img alt="" /></div></div>
     </div>
   </section>
 
@@ -294,6 +311,6 @@
   </section>
 </main>
 
-<script src="assets/js/site.js?v=4" defer></script>
+<script src="assets/js/site.js?v=6" defer></script>
 </body>
 </html>
