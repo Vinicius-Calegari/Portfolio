@@ -91,4 +91,4 @@ O bundle é direcionado a Chrome, Edge, Firefox e Safari, incluindo iPhone/iPad.
 - O Google Maps só é necessário se a cobrança automática por distância for ativada.
 - O Pix não possui baixa bancária automática.
 - As mensagens do WhatsApp são abertas prontas para revisão e envio humano.
-- A logo usada no frontend está em `public/logo.jpg`.
+- A logo usada nos relatórios em PDF está em `public/logo.jpg`; a marca do site é desenhada em SVG no componente `Wordmark` (`src/App.tsx`).

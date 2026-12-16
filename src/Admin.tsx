@@ -10,6 +10,7 @@ import {
   RefreshCw,
   Settings,
   ShoppingBag,
+  Ticket,
   Users,
   XCircle,
 } from "lucide-react";
@@ -37,6 +38,7 @@ import {
 import { imageFileToWebp, safeUuid } from "./browser";
 import { downloadReport, productionOrders } from "./reports";
 import { Empty, ErrorBox, Spinner, useCatalog } from "./App";
+import { ThemeToggle, Wordmark } from "./Brand";
 import OrderForm, { Pix } from "./OrderForm";
 import { normalizePixKey } from "./pix";
 
@@ -170,7 +172,6 @@ export default function Admin() {
     return (
       <main className="admin-login">
         <form className="panel login-card" onSubmit={login}>
-          <span className="eyebrow">ÁREA RESTRITA</span>
           <h1>Painel Rosilene</h1>
           <p>Entre com a conta administrativa cadastrada no Supabase.</p>
           <label>E-mail<input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
@@ -185,7 +186,7 @@ export default function Admin() {
   return (
     <div className="admin-shell">
       <aside className="admin-nav">
-        <div className="wordmark"><span className="brand-r">R</span><span>Salgados <strong>Rosilene</strong></span></div>
+        <Wordmark />
         <nav>
           <button className={tab === "agenda" ? "active" : ""} onClick={() => setTab("agenda")}><CalendarDays /> Agenda</button>
           <button className={tab === "manual" ? "active" : ""} onClick={() => setTab("manual")}><PackagePlus /> Novo pedido</button>
@@ -193,11 +194,12 @@ export default function Admin() {
           <button className={tab === "clientes" ? "active" : ""} onClick={() => setTab("clientes")}><Users /> Clientes</button>
           <button className={tab === "relatorios" ? "active" : ""} onClick={() => setTab("relatorios")}><FileText /> Relatórios</button>
           <button className={tab === "config" ? "active" : ""} onClick={() => setTab("config")}><Settings /> Configurações</button>
+          <a href="/cupons.html"><Ticket /> Cupons</a>
         </nav>
         <button className="logout" onClick={() => void db.auth.signOut()}><LogOut /> Sair</button>
       </aside>
       <main className="admin-main">
-        <div className="admin-top"><div><span className="eyebrow">GESTÃO</span><h1>{({agenda:"Agenda",manual:"Novo pedido",produtos:"Salgados",clientes:"Clientes",relatorios:"Relatórios",config:"Configurações"} as Record<Tab,string>)[tab]}</h1></div><button className="icon-button" title="Atualizar" onClick={() => void load()}><RefreshCw /></button></div>
+        <div className="admin-top"><div><h1>{({agenda:"Agenda",manual:"Novo pedido",produtos:"Salgados",clientes:"Clientes",relatorios:"Relatórios",config:"Configurações"} as Record<Tab,string>)[tab]}</h1></div><div className="admin-top__tools"><ThemeToggle /><button className="icon-button" title="Atualizar" aria-label="Atualizar" onClick={() => void load()}><RefreshCw /></button></div></div>
         <ErrorBox text={error} />
         {tab === "agenda" && <Agenda pedidos={visible} all={pedidos} config={config} busy={busy} filterDate={filterDate} setFilterDate={setFilterDate} filterStatus={filterStatus} setFilterStatus={setFilterStatus} filterName={filterName} setFilterName={setFilterName} act={act} />}
         {tab === "manual" && <OrderForm manual onDone={() => { void load(); setTab("agenda"); }} />}
@@ -243,12 +245,12 @@ export function Agenda({ pedidos, all, config, busy, filterDate, setFilterDate, 
     <section className="panel filters"><input type="date" value={filterDate} onChange={(e)=>setFilterDate(e.target.value)} /><select value={filterStatus} onChange={(e)=>setFilterStatus(e.target.value)}><option value="">Todos os status</option>{Object.entries(statuses).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select><input placeholder="Cliente ou WhatsApp" value={filterName} onChange={(e)=>setFilterName(e.target.value)} /></section>
     {!pedidos.length ? <Empty title="Nenhum pedido encontrado" /> : <div className="admin-order-list">{pedidos.map((p)=><article className="panel admin-order" key={p.id}>
       <div className="order-head"><div><span className={`status ${p.status}`}>{statuses[p.status]}</span><h3>#{p.numero} · {p.nome_cliente}</h3><p>{dateBR(p.data_entrega)} às {p.horario.slice(0,5)} · {p.tipo === "entrega" ? "Entrega" : "Retirada"}</p></div><strong>{money(p.total)}{p.frete_modo === "a_combinar" ? " + frete" : ""}</strong></div>
-      <div className="order-items">{p.grupos_pedido.map((g,n)=><p key={g.id || n}><b>Grupo {n+1}:</b> {g.itens_pedido.map(i=>`${i.quantidade} ${i.nome_produto}`).join(", ")}</p>)}</div>
+      <div className="order-items">{p.grupos_pedido.map((g,n)=><p key={g.id || n}><b>Pedido {n+1}:</b> {g.itens_pedido.map(i=>`${i.quantidade} ${i.nome_produto}`).join(", ")}</p>)}</div>
       <p><b>{maskPhone(p.whatsapp) || "Sem telefone"}</b> · {p.forma_pagamento === "pix" ? "Pix" : "Dinheiro"} · {p.pago ? "Pago" : "Não pago"}</p>
       {p.observacoes && <p className="muted">{p.observacoes}</p>}
       <div className="order-actions">
-        {p.status !== "confirmado" && p.status !== "cancelado" && <button disabled={busy} onClick={()=>void act(p,"status",{status:"confirmado"})}><CheckCircle2 /> Confirmar</button>}
-        {p.status !== "cancelado" && <button disabled={busy} onClick={()=>void act(p,"status",{status:"cancelado"})}><XCircle /> Cancelar</button>}
+        {p.status !== "confirmado" && p.status !== "cancelado" && <button className="is-primary" disabled={busy} onClick={()=>void act(p,"status",{status:"confirmado"})}><CheckCircle2 /> Confirmar</button>}
+        {p.status !== "cancelado" && <button className="is-danger" disabled={busy} onClick={()=>void act(p,"status",{status:"cancelado"})}><XCircle /> Cancelar</button>}
         {!p.pago && <button disabled={busy} onClick={()=>void act(p,"pagamento",{pago:true})}>Marcar pago</button>}
         {p.forma_pagamento === "pix" && !p.pago && p.status !== "cancelado" && <button type="button" onClick={()=>setPixOrder(pixOrder === p.id ? null : p.id)}>{pixOrder === p.id ? "Ocultar Pix" : "Ver Pix"}</button>}
         {p.pago && <button disabled={busy} onClick={()=>void act(p,"pagamento",{pago:false})}>Desmarcar pago</button>}
