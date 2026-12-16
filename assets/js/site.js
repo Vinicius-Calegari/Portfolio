@@ -186,7 +186,6 @@
   const peek = $('.peek');
   if (peek && matchMedia('(hover: hover) and (min-width: 821px)').matches) {
     const img = $('.peek__img img', peek);
-    const host = $('.peek__bar span', peek);
     let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
     const W = 340, H = 240;
     const tick = () => {
@@ -206,7 +205,7 @@
     };
     $$('.wrow').forEach((row) => {
       row.addEventListener('mouseenter', (e) => {
-        img.src = row.dataset.img; host.textContent = row.dataset.host;
+        img.src = row.dataset.img;
         aim(e);
         if (!on) { x = tx; y = ty; }
         on = true; peek.classList.add('is-on');
