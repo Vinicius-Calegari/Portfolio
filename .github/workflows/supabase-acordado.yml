@@ -1,17 +1,22 @@
 # Keeps the Salgados Rosilene database (Supabase, free plan) from being paused.
 # Supabase pauses a free project after about 7 days without API requests, and
-# then the site cannot load the menu or take orders. One read a day is enough.
+# then the site cannot load the menu or take orders. This reads the public
+# configuration once an hour.
 #
 # No secret is stored here: the site's public address and publishable key are
 # read from the published site itself, the same values every visitor receives.
+#
+# GitHub disables scheduled workflows after 60 days without commits in a public
+# repository, so each run also re-enables this workflow and keep-awake.yml.
 name: Manter o banco do Salgados acordado
 
 on:
   schedule:
-    - cron: "17 11 * * *"   # every day, 08:17 in Brasília
+    - cron: "23 * * * *"   # every hour, at minute 23
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  actions: write   # only to re-enable the scheduled workflows
 
 jobs:
   ping:
@@ -36,3 +41,15 @@ jobs:
             echo "::error::O banco não respondeu (HTTP $code). Se for 000, o projeto pode estar pausado: reative em supabase.com."
             exit 1
           fi
+
+      - name: Manter as tarefas agendadas ligadas
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in supabase-acordado.yml keep-awake.yml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X PUT \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/$wf/enable")
+            echo "$wf -> HTTP $code"
+          done
