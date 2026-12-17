@@ -1,4 +1,5 @@
-# Keeps the Salgados Rosilene database (Supabase, free plan) from being paused.
+# Keeps the free databases from being paused: Salgados Rosilene (Supabase) and
+# MS Barbearia (Render + TiDB Cloud, through its health check).
 # Supabase pauses a free project after about 7 days without API requests, and
 # then the site cannot load the menu or take orders. This reads the public
 # configuration once an hour.
@@ -8,7 +9,7 @@
 #
 # GitHub disables scheduled workflows after 60 days without commits in a public
 # repository, so each run also re-enables this workflow and keep-awake.yml.
-name: Manter o banco do Salgados acordado
+name: Manter os bancos acordados (Salgados e MS Barbearia)
 
 on:
   schedule:
@@ -39,6 +40,17 @@ jobs:
           echo "Supabase respondeu HTTP $code"
           if [ "$code" != "200" ]; then
             echo "::error::O banco não respondeu (HTTP $code). Se for 000, o projeto pode estar pausado: reative em supabase.com."
+            exit 1
+          fi
+
+      - name: Consultar a MS Barbearia (site no Render e banco no TiDB)
+        if: always()
+        run: |
+          # health.php abre uma conexão com o banco, então mantém o site e o banco em uso.
+          code=$(curl -s -o /dev/null -w '%{http_code}' -m 120 https://ms-barbearia.onrender.com/health.php || true)
+          echo "MS Barbearia respondeu HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::A MS Barbearia não respondeu (HTTP $code). Confira o serviço no Render e o banco no TiDB Cloud."
             exit 1
           fi
 
