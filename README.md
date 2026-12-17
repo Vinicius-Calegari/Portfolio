@@ -63,7 +63,9 @@ As variáveis `VITE_*` fazem parte do bundle do navegador e, portanto, só receb
 
 ## Supabase
 
-Projeto: `gqhscywjjvvjspajqkgt` — região São Paulo.
+Projeto: `ecjvqyabrfhrogifbipj` — região São Paulo. Recriado em dezembro de 2026 a partir destas migrações, depois que o projeto anterior (`gqhscywjjvvjspajqkgt`) foi removido por inatividade.
+
+Para recriar do zero: rode as migrações em ordem no editor SQL, publique `supabase/functions/encomendas` com "Verify JWT" ligado, libere o e-mail da administradora em `private.instalacao` (`update private.instalacao set email='…', habilitado=true;`) e crie esse usuário em Authentication. Uma tarefa diária do GitHub Actions (repositório Portfolio, `supabase-acordado.yml`) consulta o banco para o plano grátis não pausar.
 
 A pasta `supabase/migrations` contém o schema e as regras de negócio versionadas. A função `supabase/functions/encomendas` centraliza operações públicas de pedido, cálculo de frete e validações server-side.
 
