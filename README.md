@@ -25,6 +25,7 @@ Nos projetos também já trabalhei com backend, banco de dados e deploy. Esses c
 | MS Barbearia | [Código em produção](https://github.com/Vinicius-Calegari/MS--Barberaria/tree/deploy/render-free-2026) | [Render](https://ms-barbearia.onrender.com) |
 | CapitalSync | [Código em produção](https://github.com/Vinicius-Calegari/CapitalSync/tree/deploy/render-free-2026) | [Render](https://capitalsync-7rpj.onrender.com) |
 | Atlas do Corpo Humano 3D | [GitHub](https://github.com/Vinicius-Calegari/atlas-corpo-humano-3d) | [Render](https://atlas-corpo-humano-3d.onrender.com) |
+| ChessLab | [GitHub](https://github.com/Vinicius-Calegari/ChessLab) | [GitHub Pages](https://vinicius-calegari.github.io/ChessLab/) |
 | SmartGate Arduino | [GitHub](https://github.com/Vinicius-Calegari/SmartGate-Arduino) | Protótipo físico |
 
 ## Tecnologias
