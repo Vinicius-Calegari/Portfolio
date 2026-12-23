@@ -26,7 +26,7 @@ Nos projetos também já trabalhei com backend, banco de dados e deploy. Esses c
 | CapitalSync | [Código](https://github.com/Vinicius-Calegari/CapitalSync) | [GitHub Pages](https://vinicius-calegari.github.io/CapitalSync/) |
 | Atlas do Corpo Humano 3D | [GitHub](https://github.com/Vinicius-Calegari/atlas-corpo-humano-3d) | [Render](https://atlas-corpo-humano-3d.onrender.com) |
 | ChessLab | [GitHub](https://github.com/Vinicius-Calegari/ChessLab) | [GitHub Pages](https://vinicius-calegari.github.io/ChessLab/) |
-| Prismadex | [GitHub](https://github.com/Vinicius-Calegari/prismadex) | [GitHub Pages](https://vinicius-calegari.github.io/prismadex/) |
+| Pokédex | [GitHub](https://github.com/Vinicius-Calegari/pokedex) | [GitHub Pages](https://vinicius-calegari.github.io/pokedex/) |
 | SmartGate Arduino | [GitHub](https://github.com/Vinicius-Calegari/SmartGate-Arduino) | Protótipo físico |
 
 ## Tecnologias
