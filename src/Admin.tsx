@@ -38,7 +38,7 @@ import {
 import { imageFileToWebp, safeUuid } from "./browser";
 import { downloadReport, productionOrders } from "./reports";
 import { Empty, ErrorBox, Spinner, useCatalog } from "./App";
-import { ThemeToggle, Wordmark } from "./Brand";
+import { Logo, ThemeToggle } from "./Brand";
 import OrderForm, { Pix } from "./OrderForm";
 import { normalizePixKey } from "./pix";
 
@@ -186,7 +186,7 @@ export default function Admin() {
   return (
     <div className="admin-shell">
       <aside className="admin-nav">
-        <Wordmark />
+        <Logo />
         <nav>
           <button className={tab === "agenda" ? "active" : ""} onClick={() => setTab("agenda")}><CalendarDays /> Agenda</button>
           <button className={tab === "manual" ? "active" : ""} onClick={() => setTab("manual")}><PackagePlus /> Novo pedido</button>

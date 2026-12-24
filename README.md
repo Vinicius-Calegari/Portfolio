@@ -93,4 +93,5 @@ O bundle é direcionado a Chrome, Edge, Firefox e Safari, incluindo iPhone/iPad.
 - O Google Maps só é necessário se a cobrança automática por distância for ativada.
 - O Pix não possui baixa bancária automática.
 - As mensagens do WhatsApp são abertas prontas para revisão e envio humano.
-- A logo usada nos relatórios em PDF está em `public/logo.jpg`; a marca do site é desenhada em SVG no componente `Wordmark` (`src/App.tsx`).
+- A logo usada nos relatórios em PDF está em `public/logo.jpg`; a do site é o componente `Logo` (`src/Brand.tsx`), com os traços em `src/logo-data.ts`.
+- As imagens dos salgados ficam em `public/salgados/` e são escolhidas pelo nome do sabor (`src/salgados.tsx`). Se o produto tiver foto cadastrada, a foto aparece no lugar.

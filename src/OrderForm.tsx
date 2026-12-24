@@ -1,15 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import type React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Check,
   CheckCircle2,
-  Clipboard,
-  MapPin,
-  MessageCircle,
   Minus,
   Plus,
-  ShoppingBag,
   Trash2,
 } from "lucide-react";
 import QRCode from "qrcode";
@@ -35,7 +30,9 @@ import { copyText, safeUuid } from "./browser";
 import { couponDiscount } from "./coupons";
 import type { AppliedCoupon } from "./coupons";
 import TimePicker from "./TimePicker";
-import Tray, { flavorColor } from "./Tray";
+import Tray from "./Tray";
+import { kindOf } from "./salgados";
+import { chosenIn, draftFromState, nextQuantity, previousQuantity, withQuantity } from "./cento";
 import { isDeliveryTime, isTimeAvailable } from "./schedule";
 export function Pix({ pedido, config }: { pedido: Pedido; config: Config }) {
   const [qr, setQr] = useState<{
@@ -144,7 +141,6 @@ export function Pix({ pedido, config }: { pedido: Pedido; config: Config }) {
           }
         }}
       >
-        <Clipboard size={17} />
         {copyStatus?.payload === payload && copyStatus.copied
           ? "Pix copiado"
           : "Copiar Pix"}
@@ -174,20 +170,14 @@ export function GroupBuilder({
   const [active, setActive] = useState(0);
   const [msg, setMsg] = useState("");
   const g = groups[active] || groups[0];
-  const chosen = g.itens.reduce((s, i) => s + i.quantidade, 0);
+  const chosen = chosenIn(g);
   const remaining = g.tamanho_total - chosen;
   const update = (next: DraftGrupo) =>
     onChange(groups.map((old, i) => (i === active ? next : old)));
   const qty = (id: string, n: number) => {
     const old = g.itens.find((i) => i.produto_id === id)?.quantidade || 0;
     if (!Number.isInteger(n) || n < 0 || n > remaining + old) return;
-    update({
-      ...g,
-      itens: [
-        ...g.itens.filter((i) => i.produto_id !== id),
-        ...(n ? [{ produto_id: id, quantidade: n }] : []),
-      ],
-    });
+    update(withQuantity(g, id, n));
     setMsg("");
   };
   return (
@@ -304,14 +294,11 @@ export function GroupBuilder({
         {products.map((p) => {
           const count =
             g.itens.find((i) => i.produto_id === p.id)?.quantidade || 0;
-          const next = count
-            ? count + p.multiplo
-            : Math.ceil(p.quantidade_minima / p.multiplo) * p.multiplo;
+          const next = nextQuantity(p, count);
           return (
             <article
               className={count ? "flavor is-chosen" : "flavor"}
               key={p.id}
-              style={{ "--c": flavorColor(products.indexOf(p)) } as React.CSSProperties}
             >
               <div className="flavor-photo">
                 <ProductPhoto product={p} />
@@ -319,11 +306,11 @@ export function GroupBuilder({
               <div className="flavor-text">
                 <h3>{p.nome}</h3>
                 <p>
-                  {money(p.preco_cento)} / cento{" "}
-                  <span>· {money(p.preco_cento / 100)} / un.</span>
+                  {money(p.preco_cento)} o cento{" "}
+                  <span>({money(p.preco_cento / 100)} cada)</span>
                 </p>
                 <small>
-                  Mínimo {p.quantidade_minima} · múltiplos de {p.multiplo}
+                  Mínimo {p.quantidade_minima}, de {p.multiplo} em {p.multiplo}
                 </small>
               </div>
               <div className="quantity">
@@ -331,12 +318,7 @@ export function GroupBuilder({
                   aria-label={`Diminuir ${p.nome}`}
                   disabled={!count}
                   onClick={() =>
-                    qty(
-                      p.id,
-                      count - p.multiplo < p.quantidade_minima
-                        ? 0
-                        : count - p.multiplo,
-                    )
+                    qty(p.id, previousQuantity(p, count))
                   }
                 >
                   <Minus size={17} />
@@ -368,7 +350,7 @@ export function GroupBuilder({
           slices={g.itens.map((i) => ({
             key: i.produto_id,
             quantity: i.quantidade,
-            color: flavorColor(products.findIndex((p) => p.id === i.produto_id)),
+            kind: kindOf(products.find((p) => p.id === i.produto_id)),
           }))}
           label={`Bandeja com ${chosen} de ${g.tamanho_total} salgados escolhidos`}
         />
@@ -410,8 +392,10 @@ export default function OrderForm({
     loading,
     error: loadError,
   } = useCatalog();
-  const [groups, setGroups] = useState<DraftGrupo[]>([
-    {
+  const { state } = useLocation();
+  const [groups, setGroups] = useState<DraftGrupo[]>(() => [
+    // The box assembled on the home page comes along with the navigation.
+    (!manual && draftFromState(state)) || {
       tamanho_total: c.tamanhos.includes(100) ? 100 : c.tamanhos[0],
       itens: [],
     },
@@ -505,6 +489,22 @@ export default function OrderForm({
       if (request === couponRequest.current) setCouponBusy(false);
     }
   }
+  useEffect(() => {
+    // A flavor can leave the menu while an old box is still in the history.
+    if (!loading && !loadError)
+      setGroups((current) =>
+        current.some((g) =>
+          g.itens.some((i) => !produtos.some((p) => p.id === i.produto_id)),
+        )
+          ? current.map((g) => ({
+              ...g,
+              itens: g.itens.filter((i) =>
+                produtos.some((p) => p.id === i.produto_id),
+              ),
+            }))
+          : current,
+      );
+  }, [loading, loadError, produtos]);
   useEffect(() => {
     if (!loading)
       setGroups((current) =>
@@ -669,7 +669,6 @@ export default function OrderForm({
           rel="noreferrer"
           href={waLink(c.whatsapp, summary(receipt))}
         >
-          <MessageCircle size={18} />
           Enviar meu pedido pelo WhatsApp
         </a>
         <Link className="text-button" to={manual ? "/painel" : "/"}>
@@ -692,7 +691,6 @@ export default function OrderForm({
             target="_blank"
             rel="noreferrer"
           >
-            <MessageCircle size={18} />
             Falar com a Rosilene
           </a>
         </Empty>
@@ -775,7 +773,7 @@ export default function OrderForm({
                         disabled={bloqueadas.includes(d)}
                       >
                         {dateBR(d)}
-                        {bloqueadas.includes(d) ? " · indisponível" : ""}
+                        {bloqueadas.includes(d) ? " (indisponível)" : ""}
                       </option>
                     ))}
                   </select>
@@ -847,7 +845,6 @@ export default function OrderForm({
                   </div>
                   {c.frete_gratis ? (
                     <p className="notice">
-                      <MapPin size={17} />
                       Entrega sem custo.
                     </p>
                   ) : (
@@ -873,7 +870,6 @@ export default function OrderForm({
                 </>
               ) : (
                 <p className="notice">
-                  <MapPin size={17} />
                   {c.endereco_saida}
                 </p>
               )}
@@ -893,13 +889,13 @@ export default function OrderForm({
                 <strong>{form.nome}</strong>
                 <span>{maskPhone(form.whatsapp)}</span>
                 <span>
-                  {dateBR(form.data_entrega)} às {form.horario} ·{" "}
-                  {form.tipo === "entrega" ? "Entrega" : "Retirada"}
+                  {dateBR(form.data_entrega)} às {form.horario},{" "}
+                  {form.tipo === "entrega" ? "entrega" : "retirada"}
                 </span>
                 {form.tipo === "entrega" && (
                   <span>
                     {addressText(address)}
-                    {form.ponto_referencia.trim() && ` · ${form.ponto_referencia}`}
+                    {form.ponto_referencia.trim() && `, ${form.ponto_referencia}`}
                   </span>
                 )}
               </div>
@@ -1131,13 +1127,12 @@ export default function OrderForm({
         </section>
         <aside className="panel basket">
           <div className="basket-title">
-            <ShoppingBag size={21} />
             <h3>Sua encomenda</h3>
           </div>
           {groups.map((g, n) => (
             <div className="basket-group" key={n}>
               <strong>
-                Pedido {n + 1} · {g.tamanho_total} salgados
+                Pedido {n + 1}: {g.tamanho_total} salgados
               </strong>
               {g.itens.length ? (
                 g.itens.map((i) => (

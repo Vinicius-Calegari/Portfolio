@@ -12,27 +12,31 @@
     "check": "tsc -b"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@supabase/supabase-js": "2.117.2",
+    "gsap": "^3.15.1",
     "jspdf": "4.2.1",
     "jspdf-autotable": "5.0.8",
     "lucide-react": "1.49.0",
+    "matter-js": "^0.20.0",
     "qrcode": "1.5.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-router-dom": "7.18.4"
   },
   "devDependencies": {
+    "@types/matter-js": "^0.20.2",
     "@types/node": "26.6.3",
     "@types/qrcode": "1.5.6",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.1.1",
+    "jsdom": "30.1.1",
     "prettier": "3.9.9",
     "sharp": "0.35.5",
     "supabase": "2.118.0",
     "typescript": "7.0.2",
     "vite": "8.3.1",
-    "vitest": "5.0.3",
-    "jsdom": "30.1.1"
+    "vitest": "5.0.3"
   }
 }
