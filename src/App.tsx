@@ -3,6 +3,7 @@ import {
   useContext,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useState,
   lazy,
   Suspense,
@@ -127,8 +128,28 @@ function useScrollToTop() {
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname]);
 }
+/* Only the panel has a dark theme; index.html does the same on a full load.
+   Runs before the children render, since ThemeToggle reads the attribute. */
+function usePanelTheme() {
+  const panel = useLocation().pathname.startsWith("/painel");
+  useMemo(() => {
+    let theme: string | null = "light";
+    if (panel) {
+      try {
+        theme = localStorage.getItem("tema");
+      } catch {
+        theme = null;
+      }
+      theme ||= window.matchMedia?.("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+    document.documentElement.dataset.theme = theme;
+  }, [panel]);
+}
 export default function App() {
   useScrollToTop();
+  usePanelTheme();
   const [state, setState] = useState({
     produtos: [] as Produto[],
     config: defaultConfig,
@@ -196,8 +217,7 @@ export default function App() {
                   <Logo />
                   <div>
                     <Link to="/privacidade">Privacidade</Link>
-                    {/* Full load: only the panel has a dark theme (index.html). */}
-                    <a href="/painel">Acesso da Rosilene</a>
+                    <Link to="/painel">Acesso da Rosilene</Link>
                   </div>
                 </div>
               </footer>
