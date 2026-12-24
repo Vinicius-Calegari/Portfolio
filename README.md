@@ -81,7 +81,7 @@ Build: npm ci && npm run build
 Publicação: dist
 ```
 
-As variáveis públicas `VITE_SUPABASE_*` ficam configuradas no serviço Render. O backend, autenticação e dados permanecem no Supabase. O endereço `/painel` utiliza a mesma hospedagem estática.
+As variáveis públicas `VITE_SUPABASE_*` ficam configuradas no serviço Render. O backend, autenticação e dados permanecem no Supabase. O endereço `/painel` utiliza a mesma hospedagem estática. O build cria um `index.html` para cada rota (`PAGES` em `vite.config.ts`), para que o endereço direto abra; ao criar uma rota nova, inclua-a ali.
 
 ## Compatibilidade
 
