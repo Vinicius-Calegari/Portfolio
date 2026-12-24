@@ -33,6 +33,9 @@ export default defineConfig({
   build: {
     target: ["es2018", "chrome64", "edge79", "firefox67", "safari12"],
     cssTarget: "safari12",
+    rolldownOptions: {
+      input: ["index.html", "cupons.html", "reset-password.html"],
+    },
     chunkSizeWarningLimit: 700,
   },
 });
