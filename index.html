@@ -129,6 +129,7 @@ void loop() {
         </details>
         <div class="case__actions">
           <a class="btn btn--ink btn--sm" href="https://vinicius-calegari.github.io/carrinho-rc/" target="_blank" rel="noopener">Testar o controle no navegador <span aria-hidden="true">↗</span></a>
+          <a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7534398514991374336/" target="_blank" rel="noopener">Ver o carrinho andando (vídeo no LinkedIn) <span aria-hidden="true">↗</span></a>
           <a class="link" href="https://github.com/Vinicius-Calegari/carrinho-rc" target="_blank" rel="noopener">Código e guia de montagem no GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <p class="note mono">O controle usa Web Bluetooth: funciona no Chrome ou Edge e precisa do carrinho ligado por perto.</p>
@@ -194,7 +195,7 @@ void loop() {
           <div><dt>Placa</dt><dd>Arduino</dd></div>
           <div><dt>Entradas</dt><dd>2 sensores ultrassônicos (A e B)</dd></div>
           <div><dt>Atuador</dt><dd>Servo motor</dd></div>
-          <div><dt>Limitação</dt><dd><code>delay()</code> e <code>pulseIn()</code> bloqueiam a leitura; a próxima versão usa <code>millis()</code></dd></div>
+          <div><dt>Controle</dt><dd>Sem <code>delay()</code>: tempo por <code>millis()</code>, filtro de ruído e 13 cenários testados no computador</dd></div>
         </dl>
         <details class="code">
           <summary class="mono"><span>Trecho do firmware · estados reais</span><i aria-hidden="true"></i></summary>
@@ -204,19 +205,16 @@ void loop() {
 
 void loop() {
   atualizarSensores();
-
-  if (estado == Estado::AGUARDANDO) {
-    if (distA &lt;= DISTANCIA_CANCELA) iniciarAbertura(Estado::PASSAGEM_A_B);
-    else if (distB &lt;= DISTANCIA_CANCELA) iniciarAbertura(Estado::PASSAGEM_B_A);
-  }
-
+  sinalizar(cancela.atualizar(millis()));
+  moverServo();
   atualizarAlerta();
-  atualizarPassagem();
-  atualizarFechamento();
 }</code></pre>
           </div>
         </details>
-        <a class="link" href="https://github.com/Vinicius-Calegari/SmartGate-Arduino" target="_blank" rel="noopener">Código no GitHub <span aria-hidden="true">↗</span></a>
+        <div class="case__actions">
+          <a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7511111822788333569/" target="_blank" rel="noopener">Fotos do protótipo (LinkedIn) <span aria-hidden="true">↗</span></a>
+          <a class="link" href="https://github.com/Vinicius-Calegari/SmartGate-Arduino" target="_blank" rel="noopener">Código no GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
       <figure class="fsm" data-state="FECHADA">
@@ -253,11 +251,21 @@ void loop() {
       <header class="web__head">
         <h3 class="web__title reveal">Sistemas web</h3>
         <p class="web__sub reveal">Sites e painéis que publiquei, do front-end ao back-end.<span class="hint"> Passe o mouse para ver a tela.</span></p>
-        <span class="web__count mono reveal">07 projetos</span>
+        <span class="web__count mono reveal">08 projetos</span>
       </header>
       <ol class="wlist">
-        <li class="wrow reveal" style="--d:0ms" data-img="assets/img/salgados-3.webp">
+        <li class="wrow reveal" style="--d:0ms" data-img="assets/img/malha.webp">
           <span class="wrow__n mono">W.01</span>
+          <div class="wrow__main">
+            <h4><a href="https://vinicius-calegari.github.io/Malha/" target="_blank" rel="noopener">Malha</a></h4>
+            <p>Bancada de controle PID no navegador: ajuste os ganhos e veja um drone, um braço, um tanque e um forno reagirem. Gera o código para Arduino ou ESP32.</p>
+          </div>
+          <ul class="wrow__stack mono"><li>React</li><li>TypeScript</li><li>PID</li></ul>
+          <div class="wrow__links mono"><a href="https://vinicius-calegari.github.io/Malha/" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/Malha" target="_blank" rel="noopener">Código ↗</a></div>
+          <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/malha.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
+        </li>
+        <li class="wrow reveal" style="--d:70ms" data-img="assets/img/salgados-3.webp">
+          <span class="wrow__n mono">W.02</span>
           <div class="wrow__main">
             <h4><a href="https://portfolio-j8k2.onrender.com" target="_blank" rel="noopener">Salgados Rosilene</a></h4>
             <p>Sistema de encomendas para um negócio real de Ferros: o cliente monta o cento numa bandeja que enche por sabor, escolhe dia e entrega, e a dona acompanha tudo num painel com Pix e relatórios.</p>
@@ -266,8 +274,8 @@ void loop() {
           <div class="wrow__links mono"><a href="https://portfolio-j8k2.onrender.com" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/Portfolio/tree/salgados-rosilene" target="_blank" rel="noopener">Código ↗</a></div>
           <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/salgados-3.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
         </li>
-        <li class="wrow reveal" style="--d:70ms" data-img="assets/img/msbarbearia.webp">
-          <span class="wrow__n mono">W.02</span>
+        <li class="wrow reveal" style="--d:140ms" data-img="assets/img/msbarbearia.webp">
+          <span class="wrow__n mono">W.03</span>
           <div class="wrow__main">
             <h4><a href="https://ms-barbearia.onrender.com" target="_blank" rel="noopener">MS Barbearia</a></h4>
             <p>Agenda online de uma barbearia de Ferros: horários livres do dia, cupons e BarberCoins que o cliente junta a cada corte e troca por serviços e produtos. A barbearia cuida de agenda, loja e caixa num painel.</p>
@@ -277,8 +285,8 @@ void loop() {
           <div class="wrow__links mono"><a href="https://ms-barbearia.onrender.com" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/MS--Barberaria/tree/deploy/render-free-2026" target="_blank" rel="noopener">Código ↗</a></div>
           <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/msbarbearia.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
         </li>
-        <li class="wrow reveal" style="--d:140ms" data-img="assets/img/atmosiq-3.webp">
-          <span class="wrow__n mono">W.03</span>
+        <li class="wrow reveal" style="--d:210ms" data-img="assets/img/atmosiq-3.webp">
+          <span class="wrow__n mono">W.04</span>
           <div class="wrow__main">
             <h4><a href="https://vinicius-calegari.github.io/AtmosIQ/" target="_blank" rel="noopener">AtmosIQ</a></h4>
             <p>Responde "vai chover?" em uma frase para qualquer cidade e mostra as próximas 24 horas como uma paisagem que muda com o céu do lugar. Dados da Open-Meteo com cache.</p>
@@ -287,8 +295,8 @@ void loop() {
           <div class="wrow__links mono"><a href="https://vinicius-calegari.github.io/AtmosIQ/" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/AtmosIQ" target="_blank" rel="noopener">Código ↗</a></div>
           <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/atmosiq-3.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
         </li>
-        <li class="wrow reveal" style="--d:210ms" data-img="assets/img/capitalsync-3.webp">
-          <span class="wrow__n mono">W.04</span>
+        <li class="wrow reveal" style="--d:280ms" data-img="assets/img/capitalsync-3.webp">
+          <span class="wrow__n mono">W.05</span>
           <div class="wrow__main">
             <h4><a href="https://vinicius-calegari.github.io/CapitalSync/" target="_blank" rel="noopener">CapitalSync</a></h4>
             <p>Cotações de ações da B3, dos EUA e criptomoedas com API em ASP.NET Core. Histórico em 3D, comparação de até três ativos e uma animação que mostra o caminho real de cada consulta, do cache à fonte de dados.</p>
@@ -298,8 +306,8 @@ void loop() {
           <div class="wrow__links mono"><a href="https://vinicius-calegari.github.io/CapitalSync/" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/CapitalSync" target="_blank" rel="noopener">Código ↗</a></div>
           <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/capitalsync-3.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
         </li>
-        <li class="wrow reveal" style="--d:280ms" data-img="assets/img/atlas-2.webp">
-          <span class="wrow__n mono">W.05</span>
+        <li class="wrow reveal" style="--d:350ms" data-img="assets/img/atlas-2.webp">
+          <span class="wrow__n mono">W.06</span>
           <div class="wrow__main">
             <h4><a href="https://atlas-corpo-humano-3d.onrender.com" target="_blank" rel="noopener">Atlas do Corpo Humano 3D</a></h4>
             <p>Atlas anatômico interativo com modelos 3D, seleção de estruturas e estudo guiado. Trabalhei na navegação, na interação e na publicação.</p>
@@ -308,8 +316,8 @@ void loop() {
           <div class="wrow__links mono"><a href="https://atlas-corpo-humano-3d.onrender.com" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/atlas-corpo-humano-3d" target="_blank" rel="noopener">Código ↗</a></div>
           <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/atlas-2.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
         </li>
-        <li class="wrow reveal" style="--d:350ms" data-img="assets/img/chesslab-2.webp">
-          <span class="wrow__n mono">W.06</span>
+        <li class="wrow reveal" style="--d:420ms" data-img="assets/img/chesslab-2.webp">
+          <span class="wrow__n mono">W.07</span>
           <div class="wrow__main">
             <h4><a href="https://vinicius-calegari.github.io/ChessLab/" target="_blank" rel="noopener">ChessLab</a></h4>
             <p>Xadrez no navegador com todas as regras, adversário em três níveis e Elo que muda a cada partida. As regras são testadas por contagem de lances em posições conhecidas.</p>
@@ -318,8 +326,8 @@ void loop() {
           <div class="wrow__links mono"><a href="https://vinicius-calegari.github.io/ChessLab/" target="_blank" rel="noopener">Site ↗</a><a href="https://github.com/Vinicius-Calegari/ChessLab" target="_blank" rel="noopener">Código ↗</a></div>
           <figure class="wrow__thumb" aria-hidden="true"><img src="assets/img/chesslab-2.webp" width="1200" height="750" loading="lazy" alt="" /></figure>
         </li>
-        <li class="wrow reveal" style="--d:420ms" data-img="assets/img/pokedex.webp">
-          <span class="wrow__n mono">W.07</span>
+        <li class="wrow reveal" style="--d:490ms" data-img="assets/img/pokedex.webp">
+          <span class="wrow__n mono">W.08</span>
           <div class="wrow__main">
             <h4><a href="https://vinicius-calegari.github.io/pokedex/" target="_blank" rel="noopener">Pokédex</a></h4>
             <p>Os 1025 Pokémon em cartas holográficas em 3D. Cada um dos 18 tipos tem um brilho próprio escrito em GLSL, e a carta vira para mostrar atributos, evolução, shiny e som. Projeto de fã, com dados da PokéAPI.</p>
