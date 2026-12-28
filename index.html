@@ -190,7 +190,7 @@ void loop() {
       <div class="case__text">
         <p class="kicker mono">Automação · out/2026</p>
         <h3>Cancela automática bidirecional com Arduino</h3>
-        <p>Dois sensores ultrassônicos e uma máquina de estados identificam o sentido de passagem. O servo abre e fecha a cancela aos poucos, com alerta sonoro e sinalização de estado. Durante o fechamento os sensores continuam ativos, e a cancela reabre se aparecer um obstáculo.</p>
+        <p>Dois sensores ultrassônicos e uma máquina de estados identificam o sentido de passagem. O servo abre e fecha a cancela aos poucos, com alerta sonoro e sinalização de estado. Durante o fechamento os sensores continuam ativos, e a cancela reabre se aparecer um obstáculo. Também reescrevi a lógica em Ladder, a linguagem dos CLPs industriais: 16 linhas e 12 cenários testados em simulação.</p>
         <dl class="spec">
           <div><dt>Placa</dt><dd>Arduino</dd></div>
           <div><dt>Entradas</dt><dd>2 sensores ultrassônicos (A e B)</dd></div>
@@ -214,6 +214,7 @@ void loop() {
         <div class="case__actions">
           <a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7511111822788333569/" target="_blank" rel="noopener">Fotos do protótipo (LinkedIn) <span aria-hidden="true">↗</span></a>
           <a class="link" href="https://github.com/Vinicius-Calegari/SmartGate-Arduino" target="_blank" rel="noopener">Código no GitHub <span aria-hidden="true">↗</span></a>
+          <a class="link" href="https://github.com/Vinicius-Calegari/SmartGate-Arduino/tree/main/clp" target="_blank" rel="noopener">Versão em Ladder <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
@@ -354,7 +355,7 @@ void loop() {
         <p>Na Engenharia de Controle e Automação levei isso para o hardware. Hoje uso C++ em microcontroladores e React no navegador e no celular. Em cada projeto, documento como funciona, como testei e o que ainda falta melhorar.</p>
       </div>
       <dl class="skills reveal">
-        <div><dt class="mono">Controle e automação</dt><dd>Máquinas de estado, sensores ultrassônicos, motores DC e servo, ponte H, lógica de segurança</dd></div>
+        <div><dt class="mono">Controle e automação</dt><dd>Máquinas de estado, sensores ultrassônicos, motores DC e servo, ponte H, lógica de segurança, noções de Ladder (CLP)</dd></div>
         <div><dt class="mono">Embarcados</dt><dd>ESP32, Arduino, C++, Bluetooth Clássico e BLE</dd></div>
         <div><dt class="mono">Programação</dt><dd>C++, JavaScript, TypeScript, C# / .NET, PHP</dd></div>
         <div><dt class="mono">Interfaces</dt><dd>React, React Native, HTML, CSS</dd></div>

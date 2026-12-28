@@ -27,7 +27,7 @@ O site reúne minha trajetória, o que estou estudando, a forma como penso proje
 | Atlas do Corpo Humano 3D | [GitHub](https://github.com/Vinicius-Calegari/atlas-corpo-humano-3d) | [Render](https://atlas-corpo-humano-3d.onrender.com) |
 | ChessLab | [GitHub](https://github.com/Vinicius-Calegari/ChessLab) | [GitHub Pages](https://vinicius-calegari.github.io/ChessLab/) |
 | Pokédex | [GitHub](https://github.com/Vinicius-Calegari/pokedex) | [GitHub Pages](https://vinicius-calegari.github.io/pokedex/) |
-| SmartGate Arduino | [GitHub](https://github.com/Vinicius-Calegari/SmartGate-Arduino) | [Fotos do protótipo físico](https://www.linkedin.com/feed/update/urn:li:activity:7511111822788333569/) |
+| SmartGate Arduino | [GitHub](https://github.com/Vinicius-Calegari/SmartGate-Arduino) · [versão em Ladder](https://github.com/Vinicius-Calegari/SmartGate-Arduino/tree/main/clp) | [Fotos do protótipo físico](https://www.linkedin.com/feed/update/urn:li:activity:7511111822788333569/) |
 
 ## Tecnologias
 
